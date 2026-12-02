@@ -22,8 +22,8 @@ const connectDB = async () => {
     if (!mongoMemoryServer) {
       mongoMemoryServer = await MongoMemoryServer.create({
         instance: {
-          port: 27017,
           dbName: 'fittrack',
+          launchTimeout: 30000,
         },
       });
     }
