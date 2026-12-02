@@ -1,0 +1,2371 @@
+FitTrack – A Personalized Fitness and Health Tracking System
+Submitted in partial fulfillment of the requirementsfor the award of the degree of
+Bachelor of Computer Applications (BCA)
+to
+Guru Gobind Singh Indraprastha University, Delhi
+TABLE ROW: Supervisor:Mr. Indraprakash SrivastavAssistant Professor | Submitted by:Simran AroraRoll No.: 07517002024
+Supervisor:
+Mr. Indraprakash Srivastav
+Assistant Professor
+Submitted by:
+Simran Arora
+Roll No.: 07517002024
+Batch (2024-2027)
+BCA 311
+CERTIFICATE
+I, Ms. Simran Arora, Enrollment No. 07517002024, certify that the Project Report (BCA-311) entitled "FitTrack – A Personalized Fitness and Health Tracking System" is done by me and it is an authentic work carried out by me during my Summer Internship at MNB Soft Solutions (Noida) from 16-June-2026 to 17-August-2026 (Certificate ID: MNB0032, dated 31-August-2026).
+The matter embodied in this project work has not been submitted earlier for the award of any degree or diploma to the best of my knowledge and belief.
+Signature of the Student
+Date: 24-10-2026
+Certified that the Project Report (BCA-311) entitled "FitTrack – A Personalized Fitness and Health Tracking System" done by Ms. Simran Arora, Enrollment No. 07517002024, is completed under my guidance and supervision.
+Name of the Guide: Mr. Indraprakash Srivastav
+Designation: Assistant Professor
+Address: Tecnia Institute of Advanced Studies, Institutional Area, Madhuban Chowk, Rohini, New Delhi-110085
+Date: 24-10-2026
+Signature of the Guide
+Countersigned
+Director / HOD (ICT)
+COMPANY'S CERTIFICATE
+[Paste the scanned original Summer Internship Certificate issued by MNB Soft Solutions (Noida), Certificate ID MNB0032, dated 31-August-2026, on this page.]
+DECLARATION
+I, Simran Arora, a student of Bachelor of Computer Applications (BCA) at Tecnia Institute of Advanced Studies, Delhi, Enrollment No. 07517002024, hereby solemnly declare that the project report entitled “FitTrack – A Personalized Fitness and Health Tracking System”, submitted to Guru Gobind Singh Indraprastha University, Delhi, in partial fulfillment of the requirements for the award of the degree of Bachelor of Computer Applications, is an original record of the project work carried out by me under the guidance and supervision of Mr. Indraprakash Srivastav, Assistant Professor, and the co-supervision of Ms. Garima Saini, Assistant Professor.
+I hereby declare that the information, explanations, analysis, and descriptions presented in this project report are based on my understanding and the work carried out during the development of the FitTrack application. The theoretical concepts, system analysis, design methodology, implementation details, and testing procedures have been documented in my own words. Every effort has been made to present the project work accurately and systematically, covering the various stages involved in the planning, designing, development, implementation, and testing of the proposed system.
+I further declare that the FitTrack application has been developed by me as part of my academic project work. The project involves the use of modern web development technologies, including React.js, Node.js, Express.js, and MongoDB, to develop a web-based platform for personal fitness management. The application provides features such as user registration and login, profile management, fitness goal setting, exercise browsing, workout logging, workout history, and progress monitoring. The development process has helped me gain practical knowledge of frontend development, backend programming, database management, API integration, software testing, and documentation.
+I also declare that the testing activities performed during the project were carried out using sample data created for development and verification purposes. No real case evidence or private personal information belonging to any individual was used during the testing process. The project has been developed with the objective of providing a structured and user-friendly solution for organizing personal fitness activities and maintaining digital workout records.
+I confirm that the work presented in this report has not been copied or submitted, either wholly or partially, to any other university, college, or educational institution for the award of any degree, diploma, or certificate. This project report represents my own academic and technical effort, completed under the guidance of the above-mentioned supervisors.
+Finally, I accept responsibility for the originality and authenticity of the work presented in this report. I declare that all the information provided herein is true and correct to the best of my knowledge and belief.
+Date: _______________
+Place: Delhi
+Simran Arora
+Enrollment No.: 07517002024
+ACKNOWLEDGEMENT
+096587
+I would like to express my sincere gratitude to everyone who has supported and guided me in the successful completion of my project report entitled "FitTrack – A Personalized Fitness and Health Tracking System," submitted in partial fulfilment of the requirements for the degree of Bachelor of Computer Applications (BCA) at Tecnia Institute of Advanced Studies, Delhi.
+First and foremost, I would like to express my heartfelt gratitude to my college project supervisor, Mr. Indraprakash Srivastav (Assistant Professor), for providing valuable guidance, encouragement, and constructive suggestions throughout the preparation of this project. Their continuous academic mentorship helped me understand the structured stages of software engineering, including requirement analysis, system design, database modeling, implementation, and testing.
+I also extend my sincere thanks to my industry mentor, Mr. Manoj Kumar (Technical Head, MNB Soft Solutions, Noida), for providing hands-on guidance during my summer internship from 16-June-2026 to 17-August-2026, and for helping me translate real-world full-stack development practices into a working web application.
+I am thankful to the Department of Information Communication and Technology, Tecnia Institute of Advanced Studies, for providing the academic environment and resources necessary to undertake this project. I would also like to extend my sincere thanks to the faculty members for their valuable feedback and for helping me strengthen my technical knowledge.
+I would also like to acknowledge the official technical documentation and developer resources related to React.js, Node.js, Express.js, MongoDB, Mongoose, HTML5, CSS3, and JavaScript/TypeScript, which helped me design and implement the FitTrack full-stack architecture. Finally, I would like to thank my family and peers who encouraged and supported me throughout the completion of this project.
+Simran Arora
+Enrollment No.: 07517002024
+BCA, Tecnia Institute of Advanced Studies
+ABSTRACT
+096712
+The project entitled "FitTrack – A Personalized Fitness and Health Tracking System" focuses on developing a full-stack web application designed to help individuals organize, record, and review their daily fitness routines in one centralized digital platform. Maintaining consistency in physical exercise often becomes challenging when workout logs, fitness goals, exercise notes, and progress metrics are scattered across physical notebooks, manual spreadsheets, or disconnected single-purpose mobile utilities.
+FitTrack brings essential personal fitness management workflows together into a single responsive web interface. The system allows users to register and manage their personal fitness profiles, define and update measurable fitness goals, browse a categorized exercise library filtered by muscle group and difficulty level, log completed workout sessions with exercise references, durations, and dates, inspect chronological workout history logs, view visual progress summaries on a consolidated dashboard, and receive basic goal-aligned exercise recommendations. The platform is designed strictly for personal organization and general fitness tracking rather than serving as a medical diagnostic tool or clinical advisory system.
+The frontend presentation layer of the application is developed using React.js, HTML5, CSS3, and JavaScript/TypeScript to provide an interactive, component-driven, and responsive user experience across both desktop and mobile viewports. The backend application layer is engineered using Node.js and Express.js to expose modular RESTful API endpoints, execute server-side payload validation, enforce authentication middleware, and compute progress aggregations. MongoDB paired with Mongoose ODM serves as the persistent NoSQL data layer for storing structured records across five core entities: Users, Goals, Exercises, Workouts, and Progress.
+The software development lifecycle followed an iterative engineering approach encompassing problem formulation, feasibility evaluation across technical, economic, operational, and security dimensions, three-tier system architecture modeling, Entity-Relationship and Data Flow diagramming, REST API implementation, and multi-level software verification using Postman and browser developer tools. The project demonstrates how modern full-stack web technologies can simplify personal health organization while establishing a modular foundation for future enhancements such as wearable smartwatch synchronization, nutrition tracking, and adaptive machine-learning workout analytics.
+Keywords: Full Stack Development, Fitness Tracking, React.js, Node.js, Express.js, MongoDB, Mongoose, REST API, Workout Logging, Progress Dashboard.
+LIST OF FIGURES
+TABLE ROW: Figure No. | Description | Page No.
+Figure No.
+Description
+Page No.
+TABLE ROW: Figure 2.1 | Feasibility Study Process for FitTrack | 17
+Figure 2.1
+Feasibility Study Process for FitTrack
+17
+TABLE ROW: Figure 2.2 | Analysis Methodology Flowchart | 24
+Figure 2.2
+Analysis Methodology Flowchart
+24
+TABLE ROW: Figure 2.3 | Proposed Three-Layer System Architecture | 26
+Figure 2.3
+Proposed Three-Layer System Architecture
+26
+TABLE ROW: Figure 2.4 | Frontend and Backend REST API Communication Flow | 28
+Figure 2.4
+Frontend and Backend REST API Communication Flow
+28
+TABLE ROW: Figure 2.5 | Technology Stack Architecture of the FitTrack System | 31
+Figure 2.5
+Technology Stack Architecture of the FitTrack System
+31
+TABLE ROW: Figure 3.1 | High-Level System Design of FitTrack | 34
+Figure 3.1
+High-Level System Design of FitTrack
+34
+TABLE ROW: Figure 3.2 | Proposed Use Case Diagram of FitTrack | 37
+Figure 3.2
+Proposed Use Case Diagram of FitTrack
+37
+TABLE ROW: Figure 3.3 | Entity-Relationship Diagram (ERD) across Five Entities | 38
+Figure 3.3
+Entity-Relationship Diagram (ERD) across Five Entities
+38
+TABLE ROW: Figure 3.4 | Level 0 Data Flow Diagram of FitTrack | 39
+Figure 3.4
+Level 0 Data Flow Diagram of FitTrack
+39
+TABLE ROW: Figure 3.5 | Level 1 Data Flow Diagram of FitTrack | 40
+Figure 3.5
+Level 1 Data Flow Diagram of FitTrack
+40
+TABLE ROW: Figure 3.6 | Workout Log Input Validation Flow | 41
+Figure 3.6
+Workout Log Input Validation Flow
+41
+TABLE ROW: Figure 3.7 | Conceptual Dashboard & Workout Summary Layout | 42
+Figure 3.7
+Conceptual Dashboard & Workout Summary Layout
+42
+TABLE ROW: Figure 3.8 | Full-Stack Project Directory Structure | 43
+Figure 3.8
+Full-Stack Project Directory Structure
+43
+TABLE ROW: Figure 4.1 | Software Testing Process Flow | 46
+Figure 4.1
+Software Testing Process Flow
+46
+TABLE ROW: Figure 4.2 | Frontend, Backend, and MongoDB Integration Flow | 50
+Figure 4.2
+Frontend, Backend, and MongoDB Integration Flow
+50
+TABLE ROW: Figure 4.3 | Debugging and Retesting Process Flow | 55
+Figure 4.3
+Debugging and Retesting Process Flow
+55
+TABLE ROW: Figure 4.4 | Application Setup and Startup Flow | 58
+Figure 4.4
+Application Setup and Startup Flow
+58
+TABLE ROW: Figure A-1 | Menu Flow Diagram of FitTrack | 73
+Figure A-1
+Menu Flow Diagram of FitTrack
+73
+TABLE ROW: Figure A-2 | Structure Chart of FitTrack System Modules | 74
+Figure A-2
+Structure Chart of FitTrack System Modules
+74
+TABLE ROW: Figure A-3 | Workout Logging & Goal Validation Decision Tree | 76
+Figure A-3
+Workout Logging & Goal Validation Decision Tree
+76
+LIST OF TABLES
+TABLE ROW: Table No. | Description | Page No.
+Table No.
+Description
+Page No.
+TABLE ROW: Table 1.1 | Profile of FitTrack – A Personalized Fitness and Health Tracking System | 2
+Table 1.1
+Profile of FitTrack – A Personalized Fitness and Health Tracking System
+2
+TABLE ROW: Table 1.2 | Comparison of Existing Approaches vs. FitTrack | 6
+Table 1.2
+Comparison of Existing Approaches vs. FitTrack
+6
+TABLE ROW: Table 1.3 | Proposed Technology Stack Summary | 14
+Table 1.3
+Proposed Technology Stack Summary
+14
+TABLE ROW: Table 2.1 | Technical Feasibility Analysis | 20
+Table 2.1
+Technical Feasibility Analysis
+20
+TABLE ROW: Table 2.2 | Economic Feasibility Analysis | 20
+Table 2.2
+Economic Feasibility Analysis
+20
+TABLE ROW: Table 2.3 | Operational Feasibility Analysis | 22
+Table 2.3
+Operational Feasibility Analysis
+22
+TABLE ROW: Table 2.4 | Software Requirements | 29
+Table 2.4
+Software Requirements
+29
+TABLE ROW: Table 2.5 | Indicative Hardware Requirements | 30
+Table 2.5
+Indicative Hardware Requirements
+30
+TABLE ROW: Table 2.6 | Summary of Platform Selection | 31
+Table 2.6
+Summary of Platform Selection
+31
+TABLE ROW: Table 3.1 | Main System Modules and Responsibilities | 34
+Table 3.1
+Main System Modules and Responsibilities
+34
+TABLE ROW: Table 3.2 | User Collection Data Dictionary | 35
+Table 3.2
+User Collection Data Dictionary
+35
+TABLE ROW: Table 3.3 | Goal Collection Data Dictionary | 36
+Table 3.3
+Goal Collection Data Dictionary
+36
+TABLE ROW: Table 3.4 | Exercise Collection Data Dictionary | 36
+Table 3.4
+Exercise Collection Data Dictionary
+36
+TABLE ROW: Table 3.5 | Workout Collection Data Dictionary | 37
+Table 3.5
+Workout Collection Data Dictionary
+37
+TABLE ROW: Table 3.6 | Progress Collection Data Dictionary | 37
+Table 3.6
+Progress Collection Data Dictionary
+37
+TABLE ROW: Table 3.7 | Input Fields and Validation Rules | 41
+Table 3.7
+Input Fields and Validation Rules
+41
+TABLE ROW: Table 3.8 | Input and Output Specifications | 42
+Table 3.8
+Input and Output Specifications
+42
+TABLE ROW: Table 3.9 | Code Modules and Responsibilities | 44
+Table 3.9
+Code Modules and Responsibilities
+44
+TABLE ROW: Table 4.1 | Unit Testing Test Cases | 47
+Table 4.1
+Unit Testing Test Cases
+47
+TABLE ROW: Table 4.2 | Module Testing Test Cases | 49
+Table 4.2
+Module Testing Test Cases
+49
+TABLE ROW: Table 4.3 | Integration Testing Test Cases | 50
+Table 4.3
+Integration Testing Test Cases
+50
+TABLE ROW: Table 4.4 | System Testing Test Cases | 51
+Table 4.4
+System Testing Test Cases
+51
+TABLE ROW: Table 4.5 | Comparison of White-Box and Black-Box Testing | 51
+Table 4.5
+Comparison of White-Box and Black-Box Testing
+51
+TABLE ROW: Table 4.6 | Black-Box Test Cases | 52
+Table 4.6
+Black-Box Test Cases
+52
+TABLE ROW: Table 4.7 | Acceptance Testing Test Cases | 52
+Table 4.7
+Acceptance Testing Test Cases
+52
+TABLE ROW: Table 4.8 | Sample Test Data for FitTrack | 54
+Table 4.8
+Sample Test Data for FitTrack
+54
+TABLE ROW: Table 4.9 | Test Case Execution Record | 54
+Table 4.9
+Test Case Execution Record
+54
+TABLE ROW: Table 4.10 | Defect and Debugging Record | 56
+Table 4.10
+Defect and Debugging Record
+56
+TABLE ROW: Table 4.11 | Implementation Steps | 58
+Table 4.11
+Implementation Steps
+58
+TABLE ROW: Table 4.12 | Implementation Verification Checklist | 60
+Table 4.12
+Implementation Verification Checklist
+60
+TABLE ROW: Table 4.13 | User Training Plan | 60
+Table 4.13
+User Training Plan
+60
+TABLE ROW: Table 4.14 | Post-Implementation Maintenance Activities | 61
+Table 4.14
+Post-Implementation Maintenance Activities
+61
+TABLE ROW: Table 5.1 | Hardware Requirements | 65
+Table 5.1
+Hardware Requirements
+65
+TABLE ROW: Table 5.2 | Software Requirements | 65
+Table 5.2
+Software Requirements
+65
+TABLE ROW: Table 5.3 | Limitations of the Proposed System | 68
+Table 5.3
+Limitations of the Proposed System
+68
+TABLE ROW: Table 5.4 | Future Enhancements | 70
+Table 5.4
+Future Enhancements
+70
+TABLE ROW: Table A-1 | Workout Logging & Validation Decision Table | 75
+Table A-1
+Workout Logging & Validation Decision Table
+75
+TABLE ROW: Table A-2 | Consolidated Data Dictionary Summary (User, Goal, Exercise, Workout, Progress) | 77
+Table A-2
+Consolidated Data Dictionary Summary (User, Goal, Exercise, Workout, Progress)
+77
+TABLE ROW: Table A-3 | FitTrack Test Execution Report | 78
+Table A-3
+FitTrack Test Execution Report
+78
+TABLE ROW: Table A-4 | Test Report Summary | 78
+Table A-4
+Test Report Summary
+78
+TABLE ROW: Table A-5 | Sample Defect Report | 79
+Table A-5
+Sample Defect Report
+79
+TABLE ROW: Table A-6 | Sample User Inputs | 79
+Table A-6
+Sample User Inputs
+79
+TABLE ROW: Table A-7 | Sample System Outputs | 79
+Table A-7
+Sample System Outputs
+79
+LIST OF ABBREVIATIONS
+TABLE ROW: Abbreviation | Description
+Abbreviation
+Description
+TABLE ROW: API | Application Programming Interface
+API
+Application Programming Interface
+TABLE ROW: BCA | Bachelor of Computer Applications
+BCA
+Bachelor of Computer Applications
+TABLE ROW: BMI | Body Mass Index
+BMI
+Body Mass Index
+TABLE ROW: CRUD | Create, Read, Update, Delete
+CRUD
+Create, Read, Update, Delete
+TABLE ROW: CSS3 | Cascading Style Sheets Level 3
+CSS3
+Cascading Style Sheets Level 3
+TABLE ROW: DB | Database
+DB
+Database
+TABLE ROW: DFD | Data Flow Diagram
+DFD
+Data Flow Diagram
+TABLE ROW: ERD | Entity-Relationship Diagram
+ERD
+Entity-Relationship Diagram
+TABLE ROW: FK | Foreign Key
+FK
+Foreign Key
+TABLE ROW: GUI | Graphical User Interface
+GUI
+Graphical User Interface
+TABLE ROW: HTML5 | HyperText Markup Language Version 5
+HTML5
+HyperText Markup Language Version 5
+TABLE ROW: HTTP / HTTPS | HyperText Transfer Protocol / HyperText Transfer Protocol Secure
+HTTP / HTTPS
+HyperText Transfer Protocol / HyperText Transfer Protocol Secure
+TABLE ROW: IDE | Integrated Development Environment
+IDE
+Integrated Development Environment
+TABLE ROW: JSON | JavaScript Object Notation
+JSON
+JavaScript Object Notation
+TABLE ROW: JS / TS | JavaScript / TypeScript
+JS / TS
+JavaScript / TypeScript
+TABLE ROW: JWT | JSON Web Token
+JWT
+JSON Web Token
+TABLE ROW: NoSQL | Not Only Structured Query Language
+NoSQL
+Not Only Structured Query Language
+TABLE ROW: ODM | Object Data Modeling
+ODM
+Object Data Modeling
+TABLE ROW: OS | Operating System
+OS
+Operating System
+TABLE ROW: PK | Primary Key
+PK
+Primary Key
+TABLE ROW: QA | Quality Assurance
+QA
+Quality Assurance
+TABLE ROW: RAM | Random Access Memory
+RAM
+Random Access Memory
+TABLE ROW: REST | Representational State Transfer
+REST
+Representational State Transfer
+TABLE ROW: SDLC | Software Development Life Cycle
+SDLC
+Software Development Life Cycle
+TABLE ROW: SRS | Software Requirements Specification
+SRS
+Software Requirements Specification
+TABLE ROW: UI / UX | User Interface / User Experience
+UI / UX
+User Interface / User Experience
+TABLE OF CONTENTS
+TABLE ROW: Chapter / Section | Particulars | Page No.
+Chapter / Section
+Particulars
+Page No.
+TABLE ROW: Chapter-1 | PROBLEM FORMULATION | 1
+Chapter-1
+PROBLEM FORMULATION
+1
+TABLE ROW: 1.1 | Introduction About the Company | 1
+1.1
+Introduction About the Company
+1
+TABLE ROW: 1.1.1 | Profile of the Organisation | 1
+1.1.1
+Profile of the Organisation
+1
+TABLE ROW: 1.1.2 | Relevance of the Organisation to the Project | 2
+1.1.2
+Relevance of the Organisation to the Project
+2
+TABLE ROW: 1.2 | Introduction to the Problem | 3
+1.2
+Introduction to the Problem
+3
+TABLE ROW: 1.3 | Present State of the Art | 5
+1.3
+Present State of the Art
+5
+TABLE ROW: 1.3.1 | Manual Records (Notebooks and Spreadsheets) | 5
+1.3.1
+Manual Records (Notebooks and Spreadsheets)
+5
+TABLE ROW: 1.3.2 | Separate Digital Fitness Utilities | 5
+1.3.2
+Separate Digital Fitness Utilities
+5
+TABLE ROW: 1.3.3 | Feature-Rich Commercial Fitness Platforms | 5
+1.3.3
+Feature-Rich Commercial Fitness Platforms
+5
+TABLE ROW: 1.3.4 | Proposed Approach (FitTrack) | 6
+1.3.4
+Proposed Approach (FitTrack)
+6
+TABLE ROW: 1.4 | Need for Computerization | 6
+1.4
+Need for Computerization
+6
+TABLE ROW: 1.5 | Proposed Software / Project | 9
+1.5
+Proposed Software / Project
+9
+TABLE ROW: 1.5.1 | Objectives of the Project | 10
+1.5.1
+Objectives of the Project
+10
+TABLE ROW: 1.5.2 | Scope of the Project | 11
+1.5.2
+Scope of the Project
+11
+TABLE ROW: 1.5.3 | Technology Stack | 13
+1.5.3
+Technology Stack
+13
+TABLE ROW: 1.5.4 | Main Modules of the Proposed System | 14
+1.5.4
+Main Modules of the Proposed System
+14
+TABLE ROW: 1.5.5 | Expected Outcome | 14
+1.5.5
+Expected Outcome
+14
+TABLE ROW: 1.6 | Importance of the Work | 14
+1.6
+Importance of the Work
+14
+TABLE ROW: Chapter-2 | SYSTEM ANALYSIS | 17
+Chapter-2
+SYSTEM ANALYSIS
+17
+TABLE ROW: 2.1 | Feasibility Study | 17
+2.1
+Feasibility Study
+17
+TABLE ROW: 2.1.1 | Technical Feasibility | 17
+2.1.1
+Technical Feasibility
+17
+TABLE ROW: 2.1.2 | Economic Feasibility | 20
+2.1.2
+Economic Feasibility
+20
+TABLE ROW: 2.1.3 | Operational Feasibility | 20
+2.1.3
+Operational Feasibility
+20
+TABLE ROW: 2.1.4 | Other Feasibility Dimensions | 22
+2.1.4
+Other Feasibility Dimensions
+22
+TABLE ROW: 2.2 | Analysis Methodology | 23
+2.2
+Analysis Methodology
+23
+TABLE ROW: 2.2.1 | Requirement Identification | 24
+2.2.1
+Requirement Identification
+24
+TABLE ROW: 2.2.2 | Study of Existing Approaches | 24
+2.2.2
+Study of Existing Approaches
+24
+TABLE ROW: 2.2.3 | Selection of the Proposed Approach | 25
+2.2.3
+Selection of the Proposed Approach
+25
+TABLE ROW: 2.2.4 | System Modelling | 26
+2.2.4
+System Modelling
+26
+TABLE ROW: 2.2.5 | Development and Testing Methodology | 27
+2.2.5
+Development and Testing Methodology
+27
+TABLE ROW: 2.3 | Choice of Platforms | 28
+2.3
+Choice of Platforms
+28
+TABLE ROW: 2.3.1 | Software Used | 29
+2.3.1
+Software Used
+29
+TABLE ROW: 2.3.2 | Hardware Used | 30
+2.3.2
+Hardware Used
+30
+TABLE ROW: 2.3.3 | Platform Selection Summary | 30
+2.3.3
+Platform Selection Summary
+30
+TABLE ROW: Chapter-3 | SYSTEM DESIGN | 33
+Chapter-3
+SYSTEM DESIGN
+33
+TABLE ROW: 3.1 | Design Methodology | 33
+3.1
+Design Methodology
+33
+TABLE ROW: 3.2 | Database Design | 34
+3.2
+Database Design
+34
+TABLE ROW: 3.2.1 | Use Case Diagram and Entity-Relationship Diagram (ERD) | 37
+3.2.1
+Use Case Diagram and Entity-Relationship Diagram (ERD)
+37
+TABLE ROW: 3.2.1.1 | Use Case Diagram | 37
+3.2.1.1
+Use Case Diagram
+37
+TABLE ROW: 3.2.1.2 | Entity-Relationship Diagram (ERD) | 37
+3.2.1.2
+Entity-Relationship Diagram (ERD)
+37
+TABLE ROW: 3.2.2 | Data Flow Diagram (DFD) | 38
+3.2.2
+Data Flow Diagram (DFD)
+38
+TABLE ROW: 3.2.2.1 | Level 0 DFD (Context Diagram) | 38
+3.2.2.1
+Level 0 DFD (Context Diagram)
+38
+TABLE ROW: 3.2.2.2 | Level 1 DFD | 39
+3.2.2.2
+Level 1 DFD
+39
+TABLE ROW: 3.3 | Input Design | 40
+3.3
+Input Design
+40
+TABLE ROW: 3.4 | Output Design | 41
+3.4
+Output Design
+41
+TABLE ROW: 3.5 | Code Design and Development | 42
+3.5
+Code Design and Development
+42
+TABLE ROW: Chapter-4 | TESTING AND IMPLEMENTATION | 46
+Chapter-4
+TESTING AND IMPLEMENTATION
+46
+TABLE ROW: 4.1 | Testing Methodology | 46
+4.1
+Testing Methodology
+46
+TABLE ROW: 4.1.1 | Unit Testing | 46
+4.1.1
+Unit Testing
+46
+TABLE ROW: 4.1.2 | Module Testing | 47
+4.1.2
+Module Testing
+47
+TABLE ROW: 4.1.3 | Integration Testing | 49
+4.1.3
+Integration Testing
+49
+TABLE ROW: 4.1.4 | System Testing | 50
+4.1.4
+System Testing
+50
+TABLE ROW: 4.1.5 | White-Box and Black-Box Testing | 51
+4.1.5
+White-Box and Black-Box Testing
+51
+TABLE ROW: 4.1.6 | Acceptance Testing | 52
+4.1.6
+Acceptance Testing
+52
+TABLE ROW: 4.2 | Test Data and Test Cases | 53
+4.2
+Test Data and Test Cases
+53
+TABLE ROW: 4.3 | Test Reports and Debugging | 54
+4.3
+Test Reports and Debugging
+54
+TABLE ROW: 4.4 | Implementation Manual | 56
+4.4
+Implementation Manual
+56
+TABLE ROW: 4.4.1 | Software Environment | 56
+4.4.1
+Software Environment
+56
+TABLE ROW: 4.4.2 | Installation and Configuration Steps | 57
+4.4.2
+Installation and Configuration Steps
+57
+TABLE ROW: 4.4.3 | Using FitTrack | 58
+4.4.3
+Using FitTrack
+58
+TABLE ROW: 4.5 | Implementation | 59
+4.5
+Implementation
+59
+TABLE ROW: 4.5.4 | Implementation Verification Checklist | 60
+4.5.4
+Implementation Verification Checklist
+60
+TABLE ROW: 4.6 | Users' Training | 60
+4.6
+Users' Training
+60
+TABLE ROW: 4.7 | Post-Implementation Maintenance | 61
+4.7
+Post-Implementation Maintenance
+61
+TABLE ROW: Chapter-5 | CONCLUSION AND REFERENCES | 63
+Chapter-5
+CONCLUSION AND REFERENCES
+63
+TABLE ROW: 5.1 | Conclusion | 63
+5.1
+Conclusion
+63
+TABLE ROW: 5.2 | System Specifications | 65
+5.2
+System Specifications
+65
+TABLE ROW: 5.2.1 | Hardware Requirements | 65
+5.2.1
+Hardware Requirements
+65
+TABLE ROW: 5.2.2 | Software Requirements | 65
+5.2.2
+Software Requirements
+65
+TABLE ROW: 5.3 | Limitations of the System | 65
+5.3
+Limitations of the System
+65
+TABLE ROW: 5.4 | Future Scope for Modification | 68
+5.4
+Future Scope for Modification
+68
+TABLE ROW: 5.5 | References / Bibliography | 70
+5.5
+References / Bibliography
+70
+TABLE ROW: Chapter-6 | ANNEXURES (A-1 TO A-11) | 73
+Chapter-6
+ANNEXURES (A-1 TO A-11)
+73
+TABLE ROW: A-1 | Menu Flow Diagram | 73
+A-1
+Menu Flow Diagram
+73
+TABLE ROW: A-2 | Structure Chart | 74
+A-2
+Structure Chart
+74
+TABLE ROW: A-6 | Decision Table and Decision Tree | 74
+A-6
+Decision Table and Decision Tree
+74
+TABLE ROW: A-7 | Consolidated Data Dictionary | 76
+A-7
+Consolidated Data Dictionary
+76
+TABLE ROW: A-8 | Test Reports | 77
+A-8
+Test Reports
+77
+TABLE ROW: A-9 & A-10 | Sample User Inputs and System Outputs | 79
+A-9 & A-10
+Sample User Inputs and System Outputs
+79
+TABLE ROW: A-11 | System Interface & Module Descriptions | 79
+A-11
+System Interface & Module Descriptions
+79
+CHAPTER 1
+PROBLEM FORMULATION
+Learning Outcomes
+EXPECTED LEARNING OUTCOMES
+After studying, analysing, designing, and developing the proposed project “FitTrack – A Personalized Fitness and Health Tracking System”, the following learning outcomes are expected to be achieved:
+1. Understanding of Fitness Management Systems: Develop a clear understanding of the importance of digital fitness management systems and their role in organizing personal fitness activities. Learn how technology can simplify the process of recording workout details, maintaining fitness records, setting personal goals, and monitoring progress. Understand how a centralized digital platform can reduce dependence on manual records and make fitness information easier to access and manage.
+2. Knowledge of Full-Stack Web Development: Gain practical knowledge of frontend and backend web development by working with modern technologies such as React.js, Node.js, and Express.js. Understand how the frontend interface communicates with the backend server through RESTful APIs and how different components work together to form a complete web-based application. Develop an understanding of application structure, component-based development, server-side processing, and client-server communication.
+3. Database Management: Understand the fundamental concepts of database design, organization, storage, retrieval, and management of information using MongoDB. Learn how user profiles, fitness goals, exercise details, and workout records can be stored and retrieved efficiently. Gain practical knowledge of database collections, document structures, data relationships, and the importance of maintaining data consistency and accuracy.
+4. Personal Fitness Tracking: Learn how to develop and use application features that support the recording and management of personal workout activities. Understand how users can maintain workout records by entering relevant details such as exercise information, workout duration, and dates. Gain knowledge of how digital records can help users review their previous activities, maintain consistency, and monitor their progress towards individual fitness goals.
+5. Progress Monitoring and Visualization: Develop an understanding of how dashboards, graphical representations, progress summaries, and organized reports can help users review their fitness activities. Learn how stored workout information can be presented in a meaningful format to make progress easier to understand. Understand how comparing workout records over different periods can help users evaluate their activity patterns and identify areas where improvement may be required.
+6. User Interface and Experience Design: Gain practical knowledge of designing a responsive, interactive, and user-friendly interface that provides simple navigation and accessibility across different devices. Understand the importance of clear layouts, suitable colours, readable content, properly arranged forms, and meaningful feedback messages. Learn how a well-designed interface can improve user interaction and make the application easier to understand and operate.
+7. Problem-Solving and Application Development: Improve programming, logical thinking, analytical reasoning, and problem-solving skills through the development of a practical fitness management application. Understand how to identify project requirements, divide a large system into smaller modules, develop individual functionalities, integrate different components, and resolve technical issues. Gain experience in applying theoretical concepts to practical software development tasks.
+8. Awareness of Health and Wellness Technology: Understand the role of digital technology in supporting personal fitness organization, workout monitoring, and general health awareness. Learn how web-based applications can encourage users to maintain organized fitness records and become more aware of their personal activity patterns. Recognize the usefulness of digital fitness tools while understanding that a personal fitness tracking application is intended for general activity management and does not replace professional medical advice or diagnosis.
+9. Understanding of Software Testing and Quality Assurance: Gain knowledge of the importance of testing and verification during the software development process. Understand how individual modules and integrated application workflows can be checked to identify errors and ensure that the system behaves as expected. Develop an awareness of input validation, error handling, data accuracy, and the importance of testing the application before its final use.
+10. Knowledge of System Integration and Maintenance: Understand how different software components, including the frontend, backend, APIs, and database, are integrated to provide a complete application. Gain knowledge of maintaining a modular system structure so that individual features can be updated, modified, and improved when required. Develop an understanding of how proper documentation and organized code contribute to the future maintenance and enhancement of software applications.
+11. Practical Exposure to Project Planning and Documentation: Develop an understanding of the complete software development process, beginning with requirement identification and feasibility analysis and continuing through system design, implementation, testing, and documentation. Learn how to prepare technical descriptions, diagrams, testing records, and project reports in a structured manner. This experience helps connect academic concepts with the practical responsibilities involved in developing a software project.
+17779677287
+CHAPTER-1PROBLEM FORMULATION
+096584
+1.1 Introduction About the Company
+MNB Soft Solutions (Noida) is the organizational context in which the summer internship project entitled "FitTrack – A Personalized Fitness and Health Tracking System" was undertaken between 16-June-2026 and 17-August-2026. MNB Soft Solutions operates in the domain of custom software development, enterprise web applications, and full-stack digital engineering, providing structured internship training and practical software development exposure in modern web technologies, RESTful API architecture, and NoSQL database management.
+In the domain of personal health and physical wellness, maintaining a consistent fitness routine requires individuals to record daily physical activities, track exercise durations, review historical workout patterns, and adjust personal fitness milestones over weeks and months. Individuals pursuing weight management, cardiovascular endurance, strength building, or general physical fitness need a clear, structured, and accessible platform to manage their personal profiles, log completed sessions, and monitor measurable progress.
+Users possess varying levels of fitness experience and technical familiarity. Beginners may require an organized exercise catalog categorized by muscle group and difficulty level along with basic goal-aligned recommendations, whereas regular fitness enthusiasts require rapid workout logging and historical trend summaries. A well-engineered personal fitness system must bridge both needs without overwhelming the user with unnecessary complexity
+1.1.1 Profile of the Organisation
+FitTrack – A Personalized Fitness and Health Tracking System is a proposed web-based application designed to help individuals manage and monitor their personal fitness activities and health-related information. The system aims to provide a centralized platform where users can maintain workout records, track daily physical activities, set fitness goals, and monitor their progress over time.
+The application focuses on simplifying personal fitness management through a structured digital interface. It enables users to maintain organized records of exercise details, workout durations, fitness targets, and basic health-related measurements. The system also provides progress summaries that help users review their activity patterns and maintain consistency in their fitness routines.
+FitTrack is designed using modern web development technologies to provide an accessible, responsive, and user-friendly experience. The proposed system demonstrates how digital technology can be used to organize personal fitness information and support general health and wellness management.
+Table 1.1: Profile of FitTrack – A Personalized Fitness and Health Tracking System
+TABLE ROW: Particular | Details
+Particular
+Details
+TABLE ROW: Name | FitTrack – A Personalized Fitness and Health Tracking System
+Name
+FitTrack – A Personalized Fitness and Health Tracking System
+TABLE ROW: Project Type | Web-Based Fitness and Health Tracking Application
+Project Type
+Web-Based Fitness and Health Tracking Application
+TABLE ROW: Application Domain | Health and Fitness Management
+Application Domain
+Health and Fitness Management
+TABLE ROW: Target Users | Individuals interested in monitoring personal fitness activities
+Target Users
+Individuals interested in monitoring personal fitness activities
+TABLE ROW: Frontend Technology | React.js
+Frontend Technology
+React.js
+TABLE ROW: Backend Technology | Node.js and Express.js
+Backend Technology
+Node.js and Express.js
+TABLE ROW: Database | MongoDB
+Database
+MongoDB
+TABLE ROW: Primary Function | Workout tracking, fitness goal management, and progress monitoring
+Primary Function
+Workout tracking, fitness goal management, and progress monitoring
+TABLE ROW: Accessibility | Desktop and Mobile Web Browsers
+Accessibility
+Desktop and Mobile Web Browsers
+TABLE ROW: Project Purpose | To provide a centralized platform for personal fitness and general wellness tracking
+Project Purpose
+To provide a centralized platform for personal fitness and general wellness tracking
+1.1.2 Relevance of the Organisation to the Project
+Personal fitness management plays an important role in maintaining an active lifestyle and developing healthy daily habits. Individuals need to monitor different aspects of their fitness routines, including workout schedules, exercise duration, daily physical activities, fitness goals, and health-related measurements. Managing these records manually or through multiple applications can make continuous monitoring difficult.
+FitTrack is relevant to this requirement because it provides a centralized digital platform for recording and managing personal fitness information. The proposed system allows users to maintain workout records, establish fitness goals, monitor activity levels, and review their progress through organized summaries and visual representations.
+The project demonstrates the practical application of web development technologies in solving common problems associated with manual fitness management. By integrating frontend functionality, backend services, and database management, FitTrack aims to make personal fitness tracking more organized, accessible, and convenient. It supports general fitness awareness and personal activity management rather than providing medical diagnosis or clinical healthcare advice.
+1.2 Introduction to the Problem
+The proposed project provides a centralized, web-based personal fitness management interface that consolidates core tracking workflows into one place. Engineered around a React.js frontend, a Node.js and Express.js REST API backend, and a MongoDB persistent database, FitTrack demonstrates how full-stack web engineering principles can transform fragmented manual fitness routines into structured digital records and actionable visual summaries.
+Individuals aiming to follow a regular fitness routine frequently need to record exercise names, workout durations, target milestones, and physical progress measurements over extended periods. When this information is maintained across handwritten notebooks, isolated spreadsheet files, or separate single-purpose mobile utilities, keeping a continuous and reliable record becomes difficult.
+Conventional manual or fragmented tracking methods suffer from the following operational difficulties:
+Scattered Fitness Records: Workout logs, exercise notes, body measurements, and personal fitness targets are stored across separate diaries or local files, preventing unified review.
+Difficulty in Reviewing Progress: Without automated aggregation or visual dashboard summaries, users struggle to evaluate weekly consistency, total active minutes, and long-term improvement.
+Lack of Goal Alignment: Recording individual workout sessions in isolation without linking them to defined fitness goals reduces planning clarity and sustained motivation.
+Time-Consuming Manual Calculations: Computing total workout frequency, cumulative exercise duration, and target completion ratios manually in spreadsheets requires repetitive effort and is prone to arithmetic errors.
+Limited Cross-Device Accessibility: Physical notebooks or locally saved spreadsheet files cannot be conveniently updated or reviewed across both desktop computers and mobile browsers while at the gym or travelling.
+Lack of Structured Guidance for Beginners: Individuals starting a fitness regimen often struggle to select appropriate exercises aligned with their fitness level without a categorized exercise library and basic recommendations.
+The core problem addressed by FitTrack is the difficulty of organizing, recording, and reviewing personal fitness activities through a single, centralized, and user-friendly web interface. It is explicitly established that FitTrack is designed for personal organization and general fitness tracking; it is not a medical diagnostic tool or a substitute for clinical healthcare
+1.3 Present State of the Art
+Personal fitness and health tracking solutions have evolved from handwritten exercise records and basic spreadsheets to advanced web-based and mobile fitness management applications. Different approaches provide distinct levels of accessibility, usability, data management, personalization, and technical complexity.
+1.3.1 Manual Records (Notebooks and Spreadsheets)
+In traditional manual tracking, individuals record workout dates, exercise names, workout durations, daily activities, and basic health measurements in physical notebooks or spreadsheet applications. Although these methods are simple to use and do not require specialized software, they lack automated progress calculations, organized fitness goal management, graphical progress summaries, and convenient synchronization across multiple devices. Maintaining and reviewing long-term fitness records through manual methods can also become time-consuming.
+1.3.2 Separate Digital Fitness Utilities
+Many individuals use different digital applications for separate aspects of their fitness routines, such as mobile applications for counting daily steps, stopwatch utilities for measuring workout duration, note-taking applications for recording fitness goals, and spreadsheets for maintaining health-related measurements. Although these tools provide individual functionalities, the absence of integration between them results in scattered information, repeated data entry, and difficulties in reviewing overall fitness progress.
+1.3.3 Feature-Rich Commercial Fitness Platforms
+Several commercial fitness applications provide advanced features such as personalized workout plans, activity tracking, nutrition monitoring, wearable device integration, subscription-based coaching, and social fitness communities. While these platforms offer extensive functionality, some may involve paid subscriptions, complex interfaces, advertisements, or additional hardware requirements. Such features may not always be necessary for individuals who simply want a convenient and organized system for maintaining personal fitness records and monitoring their progress.
+1.3.4 Proposed Approach (FitTrack)
+FitTrack adopts a focused, full-stack web application approach that consolidates essential personal fitness and health tracking activities into a single, responsive, and user-friendly interface. Its primary objective is to simplify fitness management by integrating user profile management, fitness goal setting, workout tracking, basic health-related record management, activity history, and visual progress monitoring within a unified system. The proposed application aims to reduce dependence on scattered manual records and separate digital utilities by providing centralized data storage, organized fitness information, and convenient access through web browsers.
+TABLE ROW: Existing Approach | Typical Usage Pattern | Limitation Addressed by FitTrack
+Existing Approach
+Typical Usage Pattern
+Limitation Addressed by FitTrack
+TABLE ROW: Manual Records (Notebooks / Spreadsheets) | Users record exercise dates and durations manually in paper logs or local sheets. | FitTrack provides structured MongoDB persistence, validation, and automated dashboard summaries.
+Manual Records (Notebooks / Spreadsheets)
+Users record exercise dates and durations manually in paper logs or local sheets.
+FitTrack provides structured MongoDB persistence, validation, and automated dashboard summaries.
+TABLE ROW: Separate Digital Tools | Disconnected apps are used separately for notes, timers, and monthly logs. | FitTrack unifies profiles, goals, exercise catalog, workout logs, and progress into one platform.
+Separate Digital Tools
+Disconnected apps are used separately for notes, timers, and monthly logs.
+FitTrack unifies profiles, goals, exercise catalog, workout logs, and progress into one platform.
+TABLE ROW: Existing Approach | Typical Usage Pattern | Limitation Addressed by FitTrack
+Existing Approach
+Typical Usage Pattern
+Limitation Addressed by FitTrack
+TABLE ROW: Commercial FitnessPlatforms | Broad ecosystems with social feeds, paid tiers, and mandatory device pairings. | FitTrack prioritizes a lightweight, clutter-free, browser-accessible personal workflow.
+Commercial Fitness
+Platforms
+Broad ecosystems with social feeds, paid tiers, and mandatory device pairings.
+FitTrack prioritizes a lightweight, clutter-free, browser-accessible personal workflow.
+Table 1.2: Comparison of Existing Approaches vs. FitTrack
+1.4 Need for Computerization
+Computerization is essential in modern fitness management because maintaining personal fitness records manually can become difficult, time-consuming, and unorganized. Individuals who follow regular workout routines need to maintain information related to exercise schedules, workout durations, daily physical activities, personal fitness goals, and health-related measurements. Managing such information through notebooks, paper records, or separate spreadsheet files makes it difficult to maintain accuracy, review historical records, and monitor long-term progress.
+A computerized fitness management system provides a systematic approach to recording, storing, updating, and retrieving personal fitness information. It reduces the dependency on manual record maintenance and provides a centralized platform where users can manage their fitness activities more efficiently. The proposed FitTrack system uses modern web technologies to provide an organized, accessible, and user-friendly environment for personal fitness and general health tracking.
+The primary drivers for computerization are outlined below:
+1. Centralized Information Management: A computerized system allows users to maintain their personal profiles, fitness goals, workout records, exercise details, and basic health-related information in one centralized location. Instead of maintaining multiple notebooks or separate digital files, all relevant information can be stored in a structured MongoDB database. This makes data retrieval, updating, and management easier and reduces the chances of information being misplaced or duplicated.
+2. Automated Progress Monitoring: Manual calculation of workout frequency, exercise duration, and fitness goal completion requires repeated effort. FitTrack aims to automate these activities by processing the information entered by users and presenting meaningful progress summaries. Dashboard metrics and graphical representations help users understand their activity patterns, review workout consistency, and monitor improvements over different periods.
+3. Personalized Fitness Goal Management: Every individual may have different fitness requirements, activity levels, and personal targets. A computerized fitness management system provides the facility to create and maintain individual fitness goals. Users can define their targets, update them whenever required, and compare their recorded activities with their planned objectives. This helps in maintaining a structured approach towards personal fitness management.
+4. Efficient Workout Record Maintenance: Recording workout information manually can result in incomplete entries and difficulties in maintaining chronological records. FitTrack provides a structured mechanism for entering exercise names, workout dates, durations, and other relevant workout details. These records can be maintained systematically, allowing users to review previous workout sessions and understand their activity history without searching through multiple documents.
+5. Responsive Multi-Device Accessibility: Traditional paper-based records and locally stored files may not be conveniently accessible across different devices. A web-based computerized application provides greater flexibility by allowing users to access their fitness information through supported desktop and mobile browsers. Its responsive interface helps users view and update their records from different screen sizes and locations, subject to internet availability.
+6. Data Accuracy and Validation: Manual record maintenance may lead to incorrect dates, missing values, duplicate entries, or calculation errors. A computerized system can implement input validation to ensure that users provide information in an appropriate format. Client-side and server-side validation help maintain consistency in workout durations, dates, fitness targets, and other stored information. This improves the reliability and quality of the maintained records.
+7. Improved User Experience and Ease of Operation: A well-designed computerized interface makes fitness management easier for users with different levels of technical knowledge. Organized navigation, clearly displayed information, structured forms, and dashboard summaries reduce the effort required to perform routine operations. Users can manage their fitness information through a simple interface without requiring advanced technical skills.
+8. Time Efficiency and Reduced Manual Effort: Maintaining fitness records manually involves repetitive activities such as writing workout details, calculating totals, organizing records, and checking goal completion. Computerization reduces these repetitive tasks by providing automated data storage, retrieval, calculations, and progress summaries. This allows users to spend less time managing records and more time focusing on their fitness activities.
+9. Data Security and Controlled Access: Personal fitness records and health-related information should be maintained with appropriate protection. A computerized application can implement authentication and access-control mechanisms to restrict unauthorized access to user information. Secure communication, proper database management, and input validation can further support the protection and integrity of stored records.
+10. Maintainability and Future Expansion: A computerized system developed using a structured architecture is easier to maintain and enhance. FitTrack uses React.js for the frontend, Node.js and Express.js for backend services, and MongoDB for database management. Separating these components makes application maintenance and future modifications more manageable. Additional functionalities, such as nutrition tracking, advanced activity summaries, and wearable device integration, may also be considered in future versions.
+Thus, computerization plays an important role in transforming traditional fitness record management into an organized digital process. The proposed FitTrack system aims to provide a centralized, efficient, and accessible platform that simplifies personal fitness management, improves record maintenance, and supports continuous progress monitoring.
+1.5 Proposed Software / Project
+The proposed project is titled "FitTrack – A Personalized Fitness and Health Tracking System." It is a full-stack web application designed to organize routine physical fitness activities and health-related information into structured database records and meaningful progress summaries. The system aims to provide a centralized platform through which users can manage their personal fitness profiles, record workout sessions, maintain fitness goals, and monitor their activities over time.
+The proposed application focuses on simplifying the process of personal fitness management by replacing scattered manual records and disconnected digital utilities with an integrated web-based solution. It provides an organized interface for entering, storing, updating, and retrieving fitness-related information. Users can maintain details such as exercise names, workout dates, exercise durations, fitness targets, and basic health-related measurements in a systematic manner.
+FitTrack is developed using modern full-stack web technologies. The frontend is designed using React.js to provide an interactive and responsive user interface, while Node.js and Express.js are used to handle backend operations and application requests. MongoDB serves as the database for storing and managing user information, workout records, and fitness-related data.
+The major objectives of the proposed project are:
+User Profile Management: Provide facilities for users to create and manage their personal profiles and maintain relevant fitness information.
+Workout Tracking: Allow users to record exercise names, workout dates, durations, and other relevant details of their physical activities.
+Fitness Goal Management: Enable users to establish personal fitness targets, update their goals, and monitor their progress towards achieving them.
+Health Record Management: Provide an organized facility for maintaining basic health-related measurements and reviewing previously recorded information.
+Activity History: Maintain chronological workout and activity records so that users can access and review their previous fitness sessions.
+Progress Monitoring: Present workout statistics, activity summaries, and graphical representations to help users understand their fitness patterns and progress.
+Responsive User Interface: Provide a simple and user-friendly interface that can be accessed through desktop computers, tablets, and mobile browsers.
+The proposed FitTrack system aims to make personal fitness management more organized, convenient, and accessible. By combining user management, workout tracking, fitness goal management, database operations, and progress visualization, the application demonstrates the practical use of full-stack web development in developing a personalized fitness management solution. The system is intended for general fitness organization and wellness tracking and does not provide medical diagnosis or clinical recommendations.
+1.5.1 Objectives of the Project
+To provide secure user registration, login authentication, and personal fitness profile management.
+To allow users to define, update, and monitor personal fitness goals with target values and start dates.
+To provide a structured, browsable exercise library categorized by muscle group, activity type, and difficulty level.
+To enable users to log completed exercises and workout sessions with exercise references, duration in minutes, and workout dates.
+To display chronological workout history and aggregated progress metrics through clear dashboard summaries.
+To provide basic workout and exercise recommendations aligned with user-entered goals and recent activity records.
+To deliver a responsive and accessible user interface suitable for both desktop and mobile browser screens.
+1.5.2 Scope of the Project
+The scope of the proposed project, FitTrack – A Personalized Fitness and Health Tracking System, is focused on developing a centralized, web-based platform for managing personal fitness activities and maintaining basic health-related records. The system is designed to simplify fitness management by providing users with organized facilities for recording workout sessions, setting personal fitness goals, maintaining exercise information, and monitoring progress through a structured dashboard.
+The initial scope of FitTrack includes the following functional areas:
+User Registration and Authentication: Allows users to register, log in securely, and manage their personal profiles.
+Personal Fitness Profile Management: Provides facilities to maintain basic user information and relevant fitness-related details.
+Fitness Goal Management: Enables users to create, update, and monitor personal fitness goals according to their individual requirements.
+Exercise Library Management: Provides access to an organized collection of exercises categorized according to activity type, muscle group, or difficulty level, where implemented.
+Workout Session Tracking: Allows users to record completed exercises, workout durations, dates, and other relevant activity details.
+Health Information Management: Supports the recording and maintenance of basic health-related measurements for personal reference.
+Workout History and Progress Monitoring: Maintains chronological activity records and presents workout statistics, progress summaries, and dashboard visualizations.
+Basic Fitness Recommendations: Provides simple workout or exercise suggestions based on available user-entered fitness goals and activity records, if included in the implemented system.
+Responsive Web Interface: Provides an accessible and user-friendly interface suitable for desktop computers, tablets, and mobile browser screens.
+The initial project scope is limited to personal fitness organization, workout tracking, fitness goal management, and general wellness monitoring. Advanced
+smartwatch or fitness-band integration, continuous real-time biometric monitoring,
+1.5.3 Technology Stack
+TABLE ROW: Technology / Tool | Purpose in FitTrack
+Technology / Tool
+Purpose in FitTrack
+TABLE ROW: React.js | Development of the interactive, component-based frontend user interface
+React.js
+Development of the interactive, component-based frontend user interface
+TABLE ROW: HTML5 & CSS3 | Semantic document structure and responsive desktop/mobile layout styling
+HTML5 & CSS3
+Semantic document structure and responsive desktop/mobile layout styling
+TABLE ROW: JavaScript (ES6+) / TypeScript | Client-side state management, REST API consumption, and server-side logic
+JavaScript (ES6+) / TypeScript
+Client-side state management, REST API consumption, and server-side logic
+TABLE ROW: Node.js | Server-side JavaScript runtime environment for backend execution
+Node.js
+Server-side JavaScript runtime environment for backend execution
+TABLE ROW: Express.js | Backend RESTful API routing, authentication middleware, and request validation
+Express.js
+Backend RESTful API routing, authentication middleware, and request validation
+TABLE ROW: MongoDB | Persistent NoSQL database storing Users, Goals, Exercises, Workouts, and Progress
+MongoDB
+Persistent NoSQL database storing Users, Goals, Exercises, Workouts, and Progress
+TABLE ROW: Mongoose ODM | Schema definition, field validation, reference linking, and database queries
+Mongoose ODM
+Schema definition, field validation, reference linking, and database queries
+TABLE ROW: Visual Studio Code | Integrated development environment (IDE) for source code authoring and debugging
+Visual Studio Code
+Integrated development environment (IDE) for source code authoring and debugging
+TABLE ROW: Git & GitHub | Source code version control and collaborative repository management
+Git & GitHub
+Source code version control and collaborative repository management
+TABLE ROW: Postman & Chrome DevTools | REST API endpoint testing and responsive UI/network inspection
+Postman & Chrome DevTools
+REST API endpoint testing and responsive UI/network inspection
+Table 1.3: Proposed Technology Stack Summary
+1.5.4 Main Modules of the Proposed System
+1. Authentication & Profile Module: Manages new user registration, password hashing, login authentication, session token issuance, and personal profile updates, including age, height, weight, and fitness level.
+2. Goal Management Module: Enables users to create, read, update, and track personal fitness goals with defined targets, start dates, and status flags such as Active, Completed, and Paused.
+3. Exercise Library Module: Provides a structured and filterable catalog of physical exercises organized by activity category, including Cardio, Strength, Flexibility, and Core, along with difficulty levels such as Beginner, Intermediate, and Advanced.
+4. Workout Logging Module: Captures completed workout sessions linked to specific exercises from the library, including validated session duration in minutes and workout dates.
+5. Workout History & Progress Dashboard Module: Displays chronological workout logs alongside aggregated performance indicators such as active goal counts, total workouts completed, and cumulative exercise minutes.
+6. Recommendation Module: Evaluates active user goals and recently logged workouts to suggest relevant exercises and basic routine frequency tips.
+1.5.5 Expected Outcome
+The expected outcome is a functional and responsive full-stack web application that demonstrates how personal fitness routines can be organized into structured database records and meaningful progress summaries. The project applies component-based frontend engineering, REST API design, document-oriented database modelling, and systematic multi-level testing concepts acquired during the BCA curriculum and project development.
+1.6 Importance of the Work
+1. Importance for Users: Replaces scattered physical notebooks and manual spreadsheets with a unified and intuitive personal fitness dashboard accessible through modern web browsers.
+2. Importance for Information Management: Organizes fitness records systematically across five NoSQL collections (User, Goal, Exercise, Workout, Progress), ensuring reliable data retrieval and historical traceability.
+3. Importance from a Technical Perspective: Integrates React.js, Node.js, Express.js, and MongoDB into a cohesive three-tier full-stack architecture featuring RESTful JSON APIs, authentication controls, and input validation.
+4. Importance from an Academic Perspective: Connects theoretical concepts of software engineering, database management systems (DBMS), system design (ERD/DFD), and quality assurance methodologies from the BCA-311 syllabus with practical project development.
+CHAPTER 2
+SYSTEM ANALYSIS
+Learning Outcomes
+After studying this chapter, the following outcomes are expected to be achieved:
+1. Assess the technical, economic and operational feasibility of FitTrack before development.
+2. Describe the analysis methodology used to identify requirements and compare existing approaches.
+3. Explain the choice of platforms, software and hardware for the full-stack application.
+4. Model the system as a three-layer architecture using REST API communication.
+CHAPTER-2SYSTEM ANALYSIS
+2.1 Feasibility Study
+01684655[ Proposed FitTrack Full- Stack Proj ect ] | v [ Feasibility Study ] / | \ v v v [Technical ] [ Economic ] [ Operational ] | v [ Other Feasibility Dimensions ]( Schedule, Security, Legal, Maintainability) | v [ Feasibility Assessment ]A feasibility study is conducted during the initial stage of the software development life cycle to evaluate whether a proposed system can be developed, deployed, and operated practically within the available technological, financial, operational, and scheduling constraints. For FitTrack – A Personalized Fitness and Health Tracking System, the feasibility study assesses the viability of developing a full-stack personal fitness tracking application using React.js, Node.js, Express.js, and MongoDB.
+[ Proposed FitTrack Full- Stack Proj ect ] | v [ Feasibility Study ] / | \ v v v [
+Technical ] [ Economic ] [ Operational ] | v [ Other Feasibility Dimensions ]
+( Schedule, Security, Legal, Maintainability) | v [ Feasibility Assessment ]
+Figure 2.1: Feasibility Study Process for FitTrack
+2.1.1 Technical Feasibility
+Technical feasibility evaluates whether the required software frameworks, programming languages, hardware resources, and developer skills are available to implement the proposed system. FitTrack utilizes a unified JavaScript/TypeScript full-stack ecosystem: React.js for the interactive browser frontend, Node.js and Express.js for RESTful backend services, and MongoDB with Mongoose for persistent document storage.
+These technologies are mature, widely adopted across the software industry, and supported on Windows, Linux, and macOS environments. Communication between the client and server takes place through standard HTTP/HTTPS protocols using lightweight JSON data, enabling clear separation between the frontend and backend architecture.
+TABLE ROW: Technical Aspect | Feasibility Analysis
+Technical Aspect
+Feasibility Analysis
+TABLE ROW: Frontend Layer | React.js with HTML5, CSS3, and JS/TS supports modular, responsive UI components across viewports.
+Frontend Layer
+React.js with HTML5, CSS3, and JS/TS supports modular, responsive UI components across viewports.
+TABLE ROW: Backend / API Layer | Node.js and Express.js provide lightweight, non-blocking REST API routing and validation middleware.
+Backend / API Layer
+Node.js and Express.js provide lightweight, non-blocking REST API routing and validation middleware.
+TABLE ROW: Database Layer | MongoDB stores user, goal, exercise, workout, and progress records efficiently as JSON-like documents.
+Database Layer
+MongoDB stores user, goal, exercise, workout, and progress records efficiently as JSON-like documents.
+TABLE ROW: Data Modeling | Mongoose ODM schemas enforce required fields, data types, and relational ObjectId references.
+Data Modeling
+Mongoose ODM schemas enforce required fields, data types, and relational ObjectId references.
+TABLE ROW: Integration | RESTful JSON endpoints enable seamless asynchronous communication between React and Express.
+Integration
+RESTful JSON endpoints enable seamless asynchronous communication between React and Express.
+TABLE ROW: Main Technical Challenge | Maintaining consistent relational references across five collections and validating user inputs accurately.
+Main Technical Challenge
+Maintaining consistent relational references across five collections and validating user inputs accurately.
+Computers laptops, tablets, and smartphones, subject to the availability of a suitable internet connection. Clear labels, organized menus, and consistent page layouts help reduce user confusion and make navigation easier. Since the system is designed for users with basic computer or smartphone literacy, it does not require specialized training or advanced technical skills.
+Therefore, FitTrack is operationally feasible because its user-friendly design, straightforward functionality, and organized information management make it practical for individuals who want to maintain and monitor their personal fitness activities.
+TABLE ROW: Operational FactorProposed Approach
+Operational FactorProposed Approach
+TABLE ROW: Ease of Use | Clean, responsive dashboard with straightforward navigation across all modules.
+Ease of Use
+Clean, responsive dashboard with straightforward navigation across all modules.
+TABLE ROW: User Interaction | Simple, self-explanatory forms for user registration, goal creation, and daily workout logging.
+User Interaction
+Simple, self-explanatory forms for user registration, goal creation, and daily workout logging.
+TABLE ROW: Information Organization | Structured exercise library filterable by category and chronological workout history table.
+Information Organization
+Structured exercise library filterable by category and chronological workout history table.
+TABLE ROW: Operational Factor | Proposed Approach
+Operational Factor
+Proposed Approach
+TABLE ROW: Error Handling | Clear inline validation alerts for missing fields, non-positive durations, or authentication errors.
+Error Handling
+Clear inline validation alerts for missing fields, non-positive durations, or authentication errors.
+TABLE ROW: System Boundary | Clearly positioned for personal fitness organization rather than clinical medical diagnosis.
+System Boundary
+Clearly positioned for personal fitness organization rather than clinical medical diagnosis.
+Table 2.1: Technical Feasibility Analysis
+Conclusion: FitTrack is technically feasible using the chosen full-stack JavaScript ecosystem.
+2.1.2 Economic Feasibility
+Economic feasibility determines whether the expected utility and educational value of the system justify the financial and resource costs involved in its development, testing, and maintenance. Developed as an academic and summer internship project using existing personal hardware, FitTrack relies exclusively on open-source frameworks and free community editions of developer tools, resulting in zero software licensing expenditure.
+TABLE ROW: Cost Factor | Description | Expected Cost Consideration
+Cost Factor
+Description
+Expected Cost Consideration
+TABLE ROW: Development Software | React.js, Node.js, Express.js, VS Code, Git | Free and open-source licenses available
+Development Software
+React.js, Node.js, Express.js, VS Code, Git
+Free and open-source licenses available
+TABLE ROW: Database | MongoDB Community Server / MongoDB Atlas | Free local installation or free cloud sandbox tier
+Database
+MongoDB Community Server / MongoDB Atlas
+Free local installation or free cloud sandbox tier
+TABLE ROW: Hardware | Personal laptop/desktop for coding and testing | Existing student hardware is sufficient
+Hardware
+Personal laptop/desktop for coding and testing
+Existing student hardware is sufficient
+TABLE ROW: API & Browser Testing | Postman free tier and Google Chrome DevTools | Zero additional software licensing cost
+API & Browser Testing
+Postman free tier and Google Chrome DevTools
+Zero additional software licensing cost
+TABLE ROW: Maintenance | Code updates, bug fixes, and exercise catalog updates | Developer time and effort during internship
+Maintenance
+Code updates, bug fixes, and exercise catalog updates
+Developer time and effort during internship
+Table 2.2: Economic Feasibility Analysis
+Conclusion: The project is economically feasible for academic and internship development.
+2.1.3 Operational Feasibility
+Operational feasibility examines how easily end users can adopt, understand, and operate the system once it has been implemented. It evaluates whether the proposed application can fit into users' daily activities and whether its features are simple enough to be used without requiring specialized technical knowledge.
+FitTrack is designed with an intuitive navigation bar, a clean and user-friendly interface, and clearly organized sections for managing personal fitness information. Users can easily register, log in, update their profiles, set fitness goals, browse the exercise library, and record their workout sessions through simple data-entry forms. The system also provides workout history and visual progress summaries, allowing users to review their activities and monitor their progress over time.
+The application is intended to be accessible through standard web browsers on desktop
+Table 2.3: Operational Feasibility Analysis
+Conclusion: FitTrack is operationally feasible and aligns naturally with everyday personal fitness workflows.
+2.1.4 Other Feasibility Dimensions
+1. Schedule Feasibility: The project was structured into incremental weekly milestones across the summer internship period, from 16 June 2026 to 17 August 2026. The development schedule covered all major stages, including requirement analysis, user interface and API design, development of core CRUD (Create, Read, Update, Delete) modules, system testing, and final project report documentation. Dividing the work into smaller milestones helped organize development activities, monitor progress, and complete the project within the planned time frame.
+2. Legal and Ethical Feasibility: User profiles and fitness activity records in FitTrack are intended to be handled strictly for personal fitness tracking purposes. The system is designed to maintain responsible use of personal information and avoid presenting fitness records as professional medical diagnoses. All third-party open-source packages and frameworks, including React.js, Express.js, and Mongoose, are utilized in accordance with their respective open-source licensing terms, such as MIT or Apache licenses, wherever applicable.
+3. Security Feasibility: Security is an important consideration in the development of FitTrack because the application manages user profiles and personal fitness records. User passwords are stored in cryptographically hashed form rather than as plain text. Protected API routes verify authentication tokens before allowing access to restricted resources. Sensitive configuration details, including database connection URIs, are maintained in environment variables instead of being directly written into the application source code. These measures help reduce the risk of unauthorized access and exposure of sensitive information.
+4. Maintainability and Scalability Feasibility: FitTrack follows a modular application structure in which React.js user interface components, Express.js routes and controllers, and Mongoose database schemas are organized into separate parts. This separation makes the application easier to understand, test, debug, and maintain. It also provides flexibility for future improvements, such as adding new exercise categories, introducing additional fitness tracking features, or integrating advanced analytics modules without requiring major changes to the entire system.
+2.2 Analysis Methodology
+A structured and iterative analysis methodology was followed to identify the functional and non-functional requirements of the proposed FitTrack system. The methodology focused on understanding existing fitness tracking practices, identifying common difficulties faced by users while maintaining workout records, and determining how a centralized web-based application could address these limitations.
+During the analysis phase, the major system requirements were examined and organized according to their purpose and functionality. Existing fitness tracking workflows were evaluated to understand the process of setting personal goals, recording workout activities, maintaining fitness histories, and monitoring progress. The relationships between different system entities were also considered to support the design of an organized database structure.
+The analysis further included planning the system architecture, defining communication between the frontend and backend, identifying the responsibilities of individual modules, and determining suitable technologies for implementation. Functional requirements were used to describe the operations that the system should perform, while non-functional requirements focused on usability, performance, security, reliability, and maintainability.
+This iterative approach helped establish a clear foundation for system design and development. It also supported the identification of potential issues at an early stage and provided a basis for verification and testing activities throughout the software construction process.
+Figure 2.2: Analysis Methodology Flowchart
+2.2.1 Requirement Identification
+Requirement identification is an important phase of system analysis in which the expected functions and quality standards of the proposed application are clearly defined. For FitTrack, the requirements were identified by considering the needs of users who want to organize their personal fitness information, maintain workout records, and monitor their fitness goals through a single platform.
+Functional Requirements: The system should provide user registration and login authentication to allow users to access their personal accounts securely. It should support profile viewing and editing so that users can manage their personal information. Users should be able to create, update, and track their fitness goals according to their individual requirements. The application should also provide an exercise library that allows users to browse exercises based on categories and difficulty levels. Additionally, users should be able to record completed workouts by entering the exercise reference, workout duration, and date. The system should maintain workout history, display progress summaries, and provide basic recommendations aligned with users' fitness goals and recorded activities.
+Non-Functional Requirements: FitTrack should provide a high level of usability through a simple, organized, and user-friendly interface. The layout should adapt responsively to different screen sizes, including desktop and mobile devices. Input validation should be applied to ensure that users enter information in the correct format and that incomplete or invalid data is handled appropriately. Password hashing should be used to protect user credentials. The system should maintain reliable database persistence so that user profiles, fitness goals, and workout records remain available when required. Furthermore, REST API endpoints should provide responses with low latency to support smooth interaction between the frontend and backend.
+2.2.2 Study of Existing Approaches
+Existing personal fitness tracking practices were examined to understand how individuals currently maintain their exercise records and monitor their fitness activities. These practices include handwritten exercise notebooks, manually maintained spreadsheets, and the use of multiple independent fitness applications. Although these approaches can help users record basic information, they may create difficulties when a large amount of fitness data needs to be organized and reviewed regularly.
+Handwritten notebooks require users to enter and calculate information manually, while spreadsheets may require additional effort to update records and prepare progress summaries. Similarly, using multiple applications for different fitness activities can result in information being scattered across separate platforms. Users may also face difficulties in accessing their records consistently across different devices.
+The study of these approaches helped identify important usability gaps, including scattered information, limited automated progress summaries, repeated manual data entry, and poor cross-device accessibility. These limitations highlighted the need for a centralized system that could organize fitness-related information and make it easier for users to review their activities.
+2.2.3 Selection of the Proposed Approach
+Based on the identified requirements and the study of existing approaches, a unified three-tier full-stack web architecture was selected for the development of FitTrack. The proposed architecture is designed to centralize user profiles, fitness goals, exercise catalogs, workout logs, and progress metrics within a single web-based application.
+The frontend layer is developed using React.js to provide an interactive and responsive user interface through which users can access different system features. The backend layer uses Node.js and Express.js to handle application logic, process user requests, manage authentication, and provide RESTful API services. The database layer uses MongoDB to store and manage user information, fitness goals, exercise details, and workout records.
+This architecture provides a clear separation between the user interface, application processing, and data storage. Communication between the frontend and backend takes place through REST APIs, while MongoDB supports the persistent storage of application data. The selected approach offers a structured and maintainable solution for personal fitness tracking and provides flexibility for future improvements and additional features.
+2.2.4 System Modelling
+System modelling was carried out to represent the structure, functionality, and flow of information within the proposed FitTrack application. It helped in understanding how different system components interact with one another and how user requests and application data move between the frontend, backend, and database.
+Various modelling techniques were used, including Use Case Diagrams, Level 0 and Level 1 Data Flow Diagrams (DFDs), Entity-Relationship Diagrams (ERDs), and architectural block diagrams. Use Case Diagrams were used to identify the interactions between users and the major system functionalities. DFDs helped illustrate the movement of data between external entities, system processes, and data stores. ERDs were prepared to identify the main database entities, their attributes, and the relationships and cardinalities between them. Architectural block diagrams provided an overview of the major components of the application and their connections.
+01297305+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | USER( Desktop / Mobile Browser) | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - - - - - - - - - - - - - + | HTTP / HTTPS v +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - - - - - - - - - - - - - - - - - - - - - - + | PRESENTATION LAYER ( React. j s, HTML5, CSS3, JS /TS) | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + |REST API ( JSON) v +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - - + | APPLICATION LAYER ( Node. j s & Express. j s Backend) | | [ Auth | Goals |Exercises | Workouts | Progress ] | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - - - - - - - - - - - - - - - - - - - - + | Mongoose ODM Queries v +- - - - - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | DATA LAYER ( MongoDB Database) | +- --+These models helped verify the data flow, system relationships, and overall application structure before the implementation of the application code. They also provided a clear reference for the development Figure 2.3: Proposed Three-Layer System Architecture
++- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | USER
+( Desktop / Mobile Browser) | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - + | HTTP / HTTPS v +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - + | PRESENTATION LAYER ( React. j s, HTML5, CSS3, JS /
+TS) | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + |
+REST API ( JSON) v +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - + | APPLICATION LAYER ( Node. j s & Express. j s Backend) | | [ Auth | Goals |
+Exercises | Workouts | Progress ] | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - + | Mongoose ODM Queries v +- - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | DATA LAYER ( MongoDB Database) | +- -
+-+
+process and helped reduce the possibility of design-related errors during implementation.
+Figure 2.3: Proposed Three-Layer System Architecture
+2.2.5 Development and Testing Methodology
+The FitTrack application was developed using an iterative development methodology in which the system was divided into smaller functional modules. Each module was developed and integrated step by step to ensure that the individual components worked correctly before proceeding to the next stage. This approach helped maintain an organized development process and made it easier to identify and resolve errors during implementation.
+The development process was carried out in the following stages:
+1. Backend Setup and Database Design: The initial stage involved setting up the Express.js backend environment and defining MongoDB database schemas using Mongoose. The required data structures and relationships were organized to support the storage of user profiles, fitness goals, exercise details, and workout records.
+2. Authentication and Profile Management: The next stage focused on developing user registration, login authentication, and profile management endpoints. These functions established the basic user access and account management facilities of the application.
+3. Goal and Exercise Catalog Modules: The fitness goal management and exercise catalog modules were developed to allow users to create and update their goals and browse available exercises according to categories and difficulty levels.
+4. Workout Logging and Progress Management: This stage involved implementing workout recording functionality and the logic required to organize workout history and calculate progress summaries based on available activity records.
+5. Frontend Integration and Testing: Finally, the React.js frontend was integrated with the backend REST APIs to provide a complete user interface. Testing activities were performed at different levels, including unit testing, module testing, integration testing, system testing, and acceptance testing. Postman was used to test API requests and responses, while browser developer tools helped inspect frontend behavior, identify errors, and verify application functionality.
+This iterative methodology helped ensure that the major components of FitTrack were developed systematically and that their functionality was checked throughout the development process.
+2.3 Choice of Platforms
+The selection of appropriate development platforms and technologies plays an important role in building a reliable, maintainable, and efficient web application. For FitTrack, a unified JavaScript/TypeScript-based technology stack was selected across the client and server tiers to simplify development and communication between different system components.
+React.js was selected for the frontend because it supports component-based development and helps create interactive and responsive user interfaces. Node.js and Express.js were selected for backend development to handle server-side operations, process client requests, and provide RESTful API services. MongoDB was selected as the database platform to store user profiles, fitness goals, exercise information, and workout records in a flexible document-oriented structure.
+Using JavaScript across the frontend and backend allows data to be exchanged conveniently through native JSON objects. It also supports consistent input validation, reusable code organization, and modular application development. The selected platforms are widely used in web development and provide useful development resources and community support.
+Overall, this technology stack provides a suitable foundation for FitTrack by simplifying frontend-backend integration, supporting organized data management, and allowing the application to be maintained and extended with additional features in the future.
+097862[ User Submits Action ( Login / Goal / Workout Log) ] | v [ React Frontend Sends HTTP Request ( JSON) ] | v [ Express Backend Validates Payload & Auth Token ] | v [ Controller Executes Business Logic & Queries MongoDB ] | v [ Backend Returns Structured JSON Response ] | v [ React UI Updates Dashboard / History State ]
+[ User Submits Action ( Login / Goal / Workout Log) ] | v [ React Frontend Sends HTTP Request ( JSON) ] | v [ Express Backend Validates Payload & Auth Token ] | v [ Controller Executes Business Logic & Queries MongoDB ] | v [ Backend Returns Structured JSON Response ] | v [ React UI Updates Dashboard / History State ]
+Figure 2.4: Frontend and Backend REST API Communication Flow
+2.3.1 Software Used
+TABLE ROW: Software / Tool | Purpose
+Software / Tool
+Purpose
+TABLE ROW: React.js | Building reusable, interactive UI components for dashboard, forms, and lists
+React.js
+Building reusable, interactive UI components for dashboard, forms, and lists
+TABLE ROW: HTML5 & CSS3 | Structuring semantic web views and implementing responsive desktop/mobile styling
+HTML5 & CSS3
+Structuring semantic web views and implementing responsive desktop/mobile styling
+TABLE ROW: JavaScript / TypeScript | Implementing client-side state management, API calls, and server-side logic
+JavaScript / TypeScript
+Implementing client-side state management, API calls, and server-side logic
+TABLE ROW: Node.js | Executing the server-side JavaScript runtime environment
+Node.js
+Executing the server-side JavaScript runtime environment
+TABLE ROW: Express.js | Creating RESTful API routes, middleware, validation, and controllers
+Express.js
+Creating RESTful API routes, middleware, validation, and controllers
+TABLE ROW: MongoDB | Document-oriented NoSQL database for persistent application storage
+MongoDB
+Document-oriented NoSQL database for persistent application storage
+TABLE ROW: Mongoose | Defining data schemas and performing CRUD operations on MongoDB
+Mongoose
+Defining data schemas and performing CRUD operations on MongoDB
+TABLE ROW: Visual Studio Code | Source code editor, integrated terminal, and debugging environment
+Visual Studio Code
+Source code editor, integrated terminal, and debugging environment
+TABLE ROW: Git & GitHub | Version control and source code repository management
+Git & GitHub
+Version control and source code repository management
+TABLE ROW: Postman & Chrome DevTools | Testing REST API endpoints and inspecting network/UI responsiveness
+Postman & Chrome DevTools
+Testing REST API endpoints and inspecting network/UI responsiveness
+Table 2.4: Software Requirements
+2.3.2 Hardware Used
+TABLE ROW: Hardware Component | Purpose | Suggested Specification
+Hardware Component
+Purpose
+Suggested Specification
+TABLE ROW: Processor | Running IDE, Node server, and browser | Intel Core i3 / AMD Ryzen 3 or better
+Processor
+Running IDE, Node server, and browser
+Intel Core i3 / AMD Ryzen 3 or better
+TABLE ROW: RAM | Smooth multitasking during development | 4 GB minimum; 8 GB recommended
+RAM
+Smooth multitasking during development
+4 GB minimum; 8 GB recommended
+TABLE ROW: Storage | Project files, dependencies, and database | At least 10 GB free disk space (SSD preferred)
+Storage
+Project files, dependencies, and database
+At least 10 GB free disk space (SSD preferred)
+TABLE ROW: Client Device | Testing desktop and mobile layouts | Laptop, desktop, or smartphone with modern browser
+Client Device
+Testing desktop and mobile layouts
+Laptop, desktop, or smartphone with modern browser
+TABLE ROW: Network | Package installation and API/cloud access | Stable broadband or mobile internet connection
+Network
+Package installation and API/cloud access
+Stable broadband or mobile internet connection
+Table 2.5: Indicative Hardware Requirements
+2.3.3 Platform Selection Summary
+React.js was chosen for the frontend due to its virtual DOM efficiency, reusable component architecture, and clean state updates when rendering workout logs and dashboard summaries. Node.js with Express.js was selected for the backend to provide lightweight, non-blocking REST API routing. MongoDB was chosen as the database because its flexible document structure maps directly to user profiles, goals, exercise catalogs, workout sessions, and progress records.
+TABLE ROW: Platform / Layer | Reason for Selection
+Platform / Layer
+Reason for Selection
+TABLE ROW: React.js (Frontend) | Component-based architecture and responsive UI rendering
+React.js (Frontend)
+Component-based architecture and responsive UI rendering
+TABLE ROW: Node.js & Express.js (Backend) | Unified JavaScript environment and clean RESTful API routing
+Node.js & Express.js (Backend)
+Unified JavaScript environment and clean RESTful API routing
+TABLE ROW: MongoDB (Database) | Flexible NoSQL document storage suited for user and workout records
+MongoDB (Database)
+Flexible NoSQL document storage suited for user and workout records
+TABLE ROW: Mongoose (ODM) | Schema enforcement, validation, and clean relational population
+Mongoose (ODM)
+Schema enforcement, validation, and clean relational population
+TABLE ROW: RESTful JSON API | Standardized, lightweight communication between client and server
+RESTful JSON API
+Standardized, lightweight communication between client and server
+Table 2.6: Summary of Platform Selection
+0154093[ Presentation Layer ] - - - > React. j s, HTML5, CSS3, JavaScript / TypeScript | v [ Application Layer ] - - - > Node. j s, Express. j s ( REST APIs, Auth & Validation) | v [ Data Access Layer ] - - - > Mongoose ODM / MongoDB Driver | v [ Data Layer ] - - - > MongoDB Persistent Database
+[ Presentation Layer ] - - - > React. j s, HTML5, CSS3, JavaScript / TypeScript | v [ Application Layer ] - - - > Node. j s, Express. j s ( REST APIs, Auth & Validation) | v [ Data Access Layer ] - - - > Mongoose ODM / MongoDB Driver | v [ Data Layer ] - - - > MongoDB Persistent Database
+Figure 2.5: Technology Stack Architecture of the FitTrack System
+CHAPTER 3
+SYSTEM DESIGN
+Learning Outcomes
+After studying this chapter, the following outcomes are expected to be achieved:
+1. Explain the design methodology and the main modules of the system.
+2. Design the database collections with data dictionaries, keys and relationships.
+3. Represent the system with use case, ERD and data flow diagrams.
+4. Design inputs with validation rules, outputs and a clean code structure.
+CHAPTER-3SYSTEM DESIGN
+3.1 Design Methodology
+System design translates the functional and non-functional requirements identified during the system analysis phase into a structured architectural blueprint that serves as the foundation for implementation. It defines how different components of the application are organized, how they interact with one another, and how information is processed and stored. FitTrack follows a modular, three-layer design pattern that separates user presentation, server-side API processing, and database persistence.
+The design methodology of FitTrack is based on the following principles:
+1. Modularity: The application is divided into distinct functional modules, including Authentication, Profile Management, Fitness Goals, Exercise Library, Workout Logging, Progress Dashboard, and Recommendations. Each module is responsible for a specific set of operations, making the system easier to develop, test, and maintain.
+2. Separation of Concerns: The system maintains a clear separation between React.js user interface views, Express.js business logic controllers, and MongoDB data schemas. This approach ensures that changes in one layer can be managed with minimal impact on the other layers.
+3. Data Integrity: The system uses appropriate data validation rules to maintain the accuracy and consistency of stored information. These rules include required fields, suitable data types, non-negative value constraints, and ObjectId references between related database entities.
+4. Usability and Responsiveness: The application is designed with clean navigation, intuitive input forms, and readable progress summaries. Its responsive interface aims to provide a consistent user experience across desktop and mobile screen sizes.
+5. Error Handling: The system provides meaningful validation feedback and uses standardized HTTP status codes to handle different types of errors. These include 400 (Bad Request), 401 (Unauthorized), 404 (Not Found), 409 (Conflict), and 500 (Internal Server Error). Proper error handling helps users understand problems and supports easier debugging and maintenance.
+088984[ USER ( Browser Client) ] | v [ REACT. JS FRONTEND INTERFACE ] ( Auth | Profile | Goals | Exercises | Workouts | Dashboard) | HTTP / JSON REST API v [ NODE. JS + EXPRESS. JS BACKEND ] ( Route Handlers, Validation & Access Control) / \ v v [ RECOMMENDATION & PROGRESS LOGIC ] [ DATABASE ACCESS LAYER ( Mongoose) ] \ / v v [ MONGODB DATABASE ]
+[ USER ( Browser Client) ] | v [ REACT. JS FRONTEND INTERFACE ] ( Auth | Profile | Goals | Exercises | Workouts | Dashboard) | HTTP / JSON REST API v [ NODE. JS + EXPRESS. JS BACKEND ] ( Route Handlers, Validation & Access Control) / \ v v [ RECOMMENDATION & PROGRESS LOGIC ] [ DATABASE ACCESS LAYER ( Mongoose) ] \ / v v [ MONGODB DATABASE ]
+Figure 3.1: High-Level System Design of FitTrack
+TABLE ROW: Module Name | Purpose | Main Responsibility
+Module Name
+Purpose
+Main Responsibility
+TABLE ROW: Authentication &Profile | User onboarding & account security | Register users, hash passwords, authenticate login credentials, and manage profile attributes.
+Authentication &
+Profile
+User onboarding & account security
+Register users, hash passwords, authenticate login credentials, and manage profile attributes.
+TABLE ROW: Goal Management | Fitness target tracking | Create, read, update, and track status of personal fitness goals.
+Goal Management
+Fitness target tracking
+Create, read, update, and track status of personal fitness goals.
+TABLE ROW: Exercise Library | Structured exercisereference | Display exercises categorized by muscle group/type and difficulty level.
+Exercise Library
+Structured exercise
+reference
+Display exercises categorized by muscle group/type and difficulty level.
+TABLE ROW: Workout Logging | Physical activity recording | Record completed workout sessions with exercise reference, duration, and date.
+Workout Logging
+Physical activity recording
+Record completed workout sessions with exercise reference, duration, and date.
+TABLE ROW: History & Dashboard | Performance review &analytics | Aggregate workout history and display cumulative totals and visual progress summaries.
+History & Dashboard
+Performance review &
+analytics
+Aggregate workout history and display cumulative totals and visual progress summaries.
+TABLE ROW: Module Name | Purpose | Main Responsibility
+Module Name
+Purpose
+Main Responsibility
+TABLE ROW: RecommendationEngine | Basic workout guidance | Suggest relevant exercises and routine consistency tips based on user goals and logs.
+Recommendation
+Engine
+Basic workout guidance
+Suggest relevant exercises and routine consistency tips based on user goals and logs.
+Table 3.1: Main System Modules and Responsibilities
+17779-35753.2 Database Design
+The database design for FitTrack organizes persistent application data into five primary MongoDB collections: User, Goal, Exercise, Workout, and Progress. Each document contains a unique primary identifier (PK) and logical foreign-key references (FK) to associate goals, workouts, and progress entries with the respective registered user.
+TABLE ROW: Field Name | Data Type | Purpose / Validation Rule
+Field Name
+Data Type
+Purpose / Validation Rule
+TABLE ROW: user_id (PK) | ObjectId / String | Unique primary identifier for each registered user
+user_id (PK)
+ObjectId / String
+Unique primary identifier for each registered user
+TABLE ROW: name | String | Full display name of the user (required, trimmed, min 2 chars)
+name
+String
+Full display name of the user (required, trimmed, min 2 chars)
+TABLE ROW: email | String | Unique email address used for login (required, lowercase, validated)
+email
+String
+Unique email address used for login (required, lowercase, validated)
+TABLE ROW: password_hash | String | Securely hashed password string (required)
+password_hash
+String
+Securely hashed password string (required)
+TABLE ROW: profile | Object | Stores optional personal fitness attributes (age, height, weight, fitness level)
+profile
+Object
+Stores optional personal fitness attributes (age, height, weight, fitness level)
+Table 3.2: User Collection Data Dictionary
+TABLE ROW: Field Name | Data Type | Purpose / Validation Rule
+Field Name
+Data Type
+Purpose / Validation Rule
+TABLE ROW: goal_id (PK) | ObjectId / String | Unique primary identifier for each fitness goal
+goal_id (PK)
+ObjectId / String
+Unique primary identifier for each fitness goal
+TABLE ROW: user_id (FK) | ObjectId / Reference | References the User who created the goal
+user_id (FK)
+ObjectId / Reference
+References the User who created the goal
+TABLE ROW: target | String / Number | Description or numeric target of the fitness goal (e.g., weight loss, 5 km run)
+target
+String / Number
+Description or numeric target of the fitness goal (e.g., weight loss, 5 km run)
+TABLE ROW: start_date | Date | Calendar date on which the fitness goal begins
+start_date
+Date
+Calendar date on which the fitness goal begins
+TABLE ROW: status | String | Current progress state (Active, Completed, Paused)
+status
+String
+Current progress state (Active, Completed, Paused)
+TABLE ROW: Field Name | Data Type | Purpose / Validation Rule
+Field Name
+Data Type
+Purpose / Validation Rule
+TABLE ROW: exercise_id (PK) | ObjectId / String | Unique primary identifier for each exercise in the library
+exercise_id (PK)
+ObjectId / String
+Unique primary identifier for each exercise in the library
+TABLE ROW: name | String | Name of the exercise (e.g., Push-Ups, Squats, Running, Plank)
+name
+String
+Name of the exercise (e.g., Push-Ups, Squats, Running, Plank)
+TABLE ROW: category | String | Exercise category (Cardio, Strength, Flexibility, Core)
+category
+String
+Exercise category (Cardio, Strength, Flexibility, Core)
+TABLE ROW: difficulty | String | Difficulty rating (Beginner, Intermediate, Advanced)
+difficulty
+String
+Difficulty rating (Beginner, Intermediate, Advanced)
+Table 3.3: Goal Collection Data Dictionary
+TABLE ROW: Field Name | Data Type | Purpose / Validation Rule
+Field Name
+Data Type
+Purpose / Validation Rule
+TABLE ROW: workout_id (PK) | ObjectId / String | Unique primary identifier for each logged workout session
+workout_id (PK)
+ObjectId / String
+Unique primary identifier for each logged workout session
+TABLE ROW: user_id (FK) | ObjectId / Reference | References the User who performed the workout
+user_id (FK)
+ObjectId / Reference
+References the User who performed the workout
+TABLE ROW: exercise_id (FK) | ObjectId / Reference | References the Exercise performed during the session
+exercise_id (FK)
+ObjectId / Reference
+References the Exercise performed during the session
+TABLE ROW: duration | Number | Duration of the workout session in minutes (required, must be > 0)
+duration
+Number
+Duration of the workout session in minutes (required, must be > 0)
+TABLE ROW: date | Date | Calendar date on which the workout session took place
+date
+Date
+Calendar date on which the workout session took place
+Table 3.4: Exercise Collection Data Dictionary
+Table 3.5: Workout Collection Data Dictionary
+TABLE ROW: Field Name | Data Type | Purpose / Validation Rule
+Field Name
+Data Type
+Purpose / Validation Rule
+TABLE ROW: progress_id (PK) | ObjectId / String | Unique primary identifier for each recorded progress entry
+progress_id (PK)
+ObjectId / String
+Unique primary identifier for each recorded progress entry
+TABLE ROW: user_id (FK) | ObjectId / Reference | References the User associated with the progress metric
+user_id (FK)
+ObjectId / Reference
+References the User associated with the progress metric
+TABLE ROW: metric | String | Name of the tracked metric (e.g., Body Weight, Weekly Minutes, Sessions Count)
+metric
+String
+Name of the tracked metric (e.g., Body Weight, Weekly Minutes, Sessions Count)
+TABLE ROW: value | Number | Recorded numerical value for the selected metric
+value
+Number
+Recorded numerical value for the selected metric
+TABLE ROW: recorded_date | Date | Date on which the measurement or milestone was logged
+recorded_date
+Date
+Date on which the measurement or milestone was logged
+Table 3.6: Progress Collection Data Dictionary
+3.2.1 Use Case Diagram and Entity-Relationship Diagram (ERD)
+3.2.1.1 Use Case Diagram
+The Use Case Diagram represents the interaction between the registered User and the FitTrack application. It identifies the registered user as the primary actor who interacts with the system to access its main features and perform different fitness-related activities.
+.
++- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | FITTRACK FITNESSMANAGEMENT SYSTEM | | | | ( Register / Login ) ( Manage Profile ) | [ USER ] - - - | ( Set / Update Goals ) ( Browse Exercises ) | | ( Log Workout ) ( View Workout History ) | | ( View Progress ) ( View Recommendations ) | +- - - - - - - - - - - - - - - - - - - - - --+
++- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | FITTRACK FITNESS
+MANAGEMENT SYSTEM | | | | ( Register / Login ) ( Manage Profile ) | [ USER ] - - - | ( Set / Update Goals ) ( Browse Exercises ) | | ( Log Workout ) ( View Workout History ) | | ( View Progress ) ( View Recommendations ) | +- - - - - - - - - - - - - - - - - - - - - -
+-+
+Figure 3.2: Proposed Use Case Diagram of FitTrack
+3.2.1.2 Entity-Relationship Diagram (ERD)
+The Entity-Relationship Diagram (ERD) illustrates the logical relationships among the five core entities of the FitTrack system: User, Goal, Workout, Exercise, and Progress. It provides a structured representation of how information is organized, stored, and connected within the MongoDB database.
+A single User can define multiple Goals, record multiple Workouts, and maintain multiple Progress entries, establishing one-to-many (1:N) relationships. Each Workout is associated with a specific Exercise selected from the exercise catalogue, representing a many-to-one (N:1) relationship from Workout to Exercise. These relationships help maintain proper connections between user information, fitness goals, workout activities, exercise details, and progress records.
+The ERD helps in understanding the overall database structure and provides a clear foundation for designing data models and managing information efficiently. It also supports organized data retrieval and helps maintain consistency among the different components of the FitTrack application.
+0102775+- - - - - - - - - - - - - - - - - - - - + 1 : many +- - - - - - - - - - - - - - - - - - - - + | USER | - - - - - - - - - - - - - - - - - -> | GOAL | +- - - - - - - - - - - - - - - - - - - - + +- - - - - - - - - - - - - - - - - - - - + | user_id ( PK) | |goal_id ( PK) | | name, email | | user_id ( FK) | | password_hash | | target,start_date | | profile | | status | +- - - - - - - - - - - - - - - - - - - - + ++| | | +- - - - - - - - - - - 1 : many - - - - - - > +- - - - - - - - - - - - - - - - - - - - + | | WORKOUT | | +- - - - - -- - - - - - - - - - - - - + | 1 : many | workout_id ( PK) | v | user_id ( FK) | +- - - - - - - - - - - - - - -- - - - + | exercise_id ( FK) | | PROGRESS | | duration, date | +++- - - - - - - - - - - - - - - - - - - - + | progress_id ( PK) | | many : 1 | user_id ( FK) | v |metric, value | +- - - - - - - - - - - - - - - - - - - - + | recorded_date | | EXERCISE | +- - - - - - - - - - -- - - - - - - - + +- - - - - - - - - - - - - - - - - - - - + | exercise_id ( PK) | | name, category | |difficulty | ++
++- - - - - - - - - - - - - - - - - - - - + 1 : many +- - - - - - - - - - - - - - - - - - - - + | USER | - - - - - - - - - - - - - - - - - -
+> | GOAL | +- - - - - - - - - - - - - - - - - - - - + +- - - - - - - - - - - - - - - - - - - - + | user_id ( PK) | |
+goal_id ( PK) | | name, email | | user_id ( FK) | | password_hash | | target,
+start_date | | profile | | status | +- - - - - - - - - - - - - - - - - - - - + ++
+| | | +- - - - - - - - - - - 1 : many - - - - - - > +- - - - - - - - - - - - - - - - - - - - + | | WORKOUT | | +- - - - - -
+- - - - - - - - - - - - - + | 1 : many | workout_id ( PK) | v | user_id ( FK) | +- - - - - - - - - - - - - - -
+- - - - + | exercise_id ( FK) | | PROGRESS | | duration, date | ++
++- - - - - - - - - - - - - - - - - - - - + | progress_id ( PK) | | many : 1 | user_id ( FK) | v |
+metric, value | +- - - - - - - - - - - - - - - - - - - - + | recorded_date | | EXERCISE | +- - - - - - - - - - -
+- - - - - - - - + +- - - - - - - - - - - - - - - - - - - - + | exercise_id ( PK) | | name, category | |
+difficulty | ++
+Figure 3.3: Entity-Relationship Diagram (ERD) across Five Entities
+3.2.2 Data Flow Diagram (DFD)
+Data Flow Diagrams (DFDs) are used to represent how information enters, moves through, and leaves the FitTrack application. They provide a graphical view of the system processes, external entities, and data stores, helping to understand the flow of information between different components.
+3.2.2.1 Level 0 DFD (Context Diagram)
+The Level 0 Data Flow Diagram, also known as the Context Diagram, represents FitTrack as a single central system interacting with the external User and the MongoDB data store. It provides a high-level overview of the application without describing its internal processes in detail.
+01425575+- - - - - - - - + Credentials, Goals, Workout Logs +- - - - - - - - - - - - - - - - - - - - - - - - - - - + | | - - - -- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - > | FITTRACK | | USER | | Fitness Management System| | | <- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | | +- - - - - - - - + Dashboard Summaries & History +- - - - - - - - - - - - - - - - - - - - - - - - - - - + | ^ Store / Update Records| | Retrieve Records v | +- - - - - - - - - - - - - - - - - - - - - - - - - - - + | MONGODB DATABASE | +- - - - - - - - - - - - - - - - - --+The User interacts with the system by providing registration and login details, updating profile information, setting fitness goals, browsing exercises, and entering workout records. In response, FitTrack provides relevant outputs such as account information, exercise details, workout history, progress summaries, and basic fitness recommendations. The MongoDB database stores and retrieves the information required to support these operations.
++- - - - - - - - + Credentials, Goals, Workout Logs +- - - - - - - - - - - - - - - - - - - - - - - - - - - + | | - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - > | FITTRACK | | USER | | Fitness Management System
+| | | <- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | | +- - - - - - - - + Dashboard Summaries & History +- - - - - - - - - - - - - - - - - - - - - - - - - - - + | ^ Store / Update Records| | Retrieve Records v | +- - - - - - - - - - - - - - - - - - - - - - - - - - - + | MONGODB DATABASE | +- - - - - - - - - - - - - - - - - -
+-+
+Figure 3.4: Level 0 Data Flow Diagram of FitTrack
+3.2.2.2 Level 1 DFD
+The Level 1 Data Flow Diagram provides a more detailed representation of the internal operations of FitTrack by dividing the central system into specialized processes. These processes explain how different user requests are handled and how information is exchanged with the database.
+The major processes represented in the Level 1 DFD include:
+Authentication Management: Handles user registration, login requests, and authentication-related operations.
+Goal Management: Processes requests to create, view, and update personal fitness goals.
+Workout Logging: Accepts workout details, validates the entered information, and stores workout records.
+Progress Computation: Retrieves relevant goal and workout information to prepare progress summaries for users.
+0988060[ USER] - - - > ( 1. 0 Authenticate User ) - - - - - - - - > [ Users Collection ] | - - - - - - - > ( 2. 0 Manage Fitness Goals ) - - - - - > [ Goals Collection ] | - - - - - - - > ( 3. 0 Log Workout Session ) - - - - - - > [ Workouts & Exercises ] | <- - - - - - - ( 4. 0 Generate Progress & Tips ) <- [ Progress Collection ]These processes interact with the MongoDB database to store, retrieve, and update the required information. The Level 1 DFD provides a clearer understanding of the internal data movement and the relationship between the application's major functional modules.
+[ USER] - - - > ( 1. 0 Authenticate User ) - - - - - - - - > [ Users Collection ] | - - - - - - - > ( 2. 0 Manage Fitness Goals ) - - - - - > [ Goals Collection ] | - - - - - - - > ( 3. 0 Log Workout Session ) - - - - - - > [ Workouts & Exercises ] | <- - - - - - - ( 4. 0 Generate Progress & Tips ) <- [ Progress Collection ]
+Figure 3.5: Level 1 Data Flow Diagram of FitTrack
+3.3 Input Design
+Input design defines how information is collected from users through the application's interface and how that information is submitted to the backend for processing and storage. In FitTrack, input design focuses on providing simple, clear, and organized forms that allow users to enter personal profile details, create fitness goals, browse exercise information, and record workout activities.
+The application uses input forms and API parameters to capture the required information. Each input field is designed according to the type of data it accepts, such as text, dates, numbers, and selection values. Appropriate labels, required-field indicators, and validation messages help users understand what information needs to be entered and reduce incorrect data submission.
+Dual-layer validation is implemented at both the React.js frontend and Express.js backend. Client-side validation provides immediate feedback by checking required fields, input formats, and acceptable values before submitting a request. Server-side validation performs additional checks before processing the submitted information and saving it to MongoDB. These checks help prevent empty, duplicate, incomplete, or invalid records from entering the database.
+This input design approach improves data accuracy, maintains consistency across different modules, and provides a smoother experience for users while interacting with the FitTrack application.
+TABLE ROW: Input Field | Purpose | Validation Rule
+Input Field
+Purpose
+Validation Rule
+TABLE ROW: Full Name | User registration and profile display | Required; trim whitespace; minimum 2 characters
+Full Name
+User registration and profile display
+Required; trim whitespace; minimum 2 characters
+TABLE ROW: Email Address | Unique user login identifier | Required; valid email syntax; uniqueness check in database
+Email Address
+Unique user login identifier
+Required; valid email syntax; uniqueness check in database
+TABLE ROW: Password | Account authentication | Required; minimum 6 characters; hashed before storage
+Password
+Account authentication
+Required; minimum 6 characters; hashed before storage
+TABLE ROW: Goal Target & Start Date | Define personal fitness milestone | Target cannot be empty; valid calendar date required
+Goal Target & Start Date
+Define personal fitness milestone
+Target cannot be empty; valid calendar date required
+TABLE ROW: Exercise Selection | Select activity from exercise library | Must reference a valid existing90487-127764exercise_id
+Exercise Selection
+Select activity from exercise library
+Must reference a valid existing
+90487-127764exercise_id
+TABLE ROW: Workout Duration | Record session length in minutes | Numeric value required; must be strictly positive (> 0)
+Workout Duration
+Record session length in minutes
+Numeric value required; must be strictly positive (> 0)
+TABLE ROW: Workout / Progress Date | Timestamp activity or metric | Valid calendar date format; cannot be empty
+Workout / Progress Date
+Timestamp activity or metric
+Valid calendar date format; cannot be empty
+Table 3.7: Input Fields and Validation Rules
+0144568[ User Submits Workout Form ] | v [ Check Required Fields & Duration > 0 ] / \ INVALID VALID | | v v [ Show Validation Error ] [ Send POST /api/workouts ] | v [ Save to MongoDB & Update UI ]
+[ User Submits Workout Form ] | v [ Check Required Fields & Duration > 0 ] / \ INVALID VALID | | v v [ Show Validation Error ] [ Send POST /api/workouts ] | v [ Save to MongoDB & Update UI ]
+Figure 3.6: Workout Log Input Validation Flow
+3.4 Output Design
+Output design specifies how FitTrack presents processed information, database records, dashboard summaries, exercise recommendations, and validation feedback to the end user. It focuses on displaying information in a clear, organized, and meaningful manner so that users can easily understand their fitness activities and monitor their progress.
+The application organizes its outputs into responsive summary cards, filterable exercise grids, and chronological workout tables. Dashboard summary cards present important fitness information, such as recorded workout activities and goal-related progress, in an easily understandable format. The exercise section displays available exercises in an organized grid, allowing users to explore and identify exercises based on categories and difficulty levels. Workout records are presented in chronological tables so that users can review their previously completed activities and access relevant workout details.
+FitTrack also provides basic exercise and workout recommendations based on users' fitness goals and recent activity records. In addition, the system displays appropriate success messages, validation feedback, and error notifications to inform users about completed operations or incorrect input entries. These messages help users understand the results of their actions and correct mistakes when required.
+The output interface is designed to be responsive and readable across different screen sizes, including desktop and mobile devices. Proper arrangement of information, consistent layouts, and clear presentation of records help improve navigation and overall usability.
+TABLE ROW: Input / User Action | Expected System Output
+Input / User Action
+Expected System Output
+TABLE ROW: Valid Registration / Login | Authenticates user, stores session token, and redirects to personalized FitTrack Dashboard
+Valid Registration / Login
+Authenticates user, stores session token, and redirects to personalized FitTrack Dashboard
+TABLE ROW: Invalid Login / Empty Form Field | Displays clear inline validation or authentication error message
+Invalid Login / Empty Form Field
+Displays clear inline validation or authentication error message
+TABLE ROW: Create or Update Fitness Goal | Saves goal record in MongoDB and displays updated status in Goals view
+Create or Update Fitness Goal
+Saves goal record in MongoDB and displays updated status in Goals view
+TABLE ROW: Browse Exercise Library | Displays filterable list of exercises with category and difficulty badges
+Browse Exercise Library
+Displays filterable list of exercises with category and difficulty badges
+TABLE ROW: Submit Valid Workout Log | Appends workout to Workout History and recalculates dashboard totals immediately
+Submit Valid Workout Log
+Appends workout to Workout History and recalculates dashboard totals immediately
+TABLE ROW: Open Progress Dashboard | Displays active goals count, total workouts logged, total active minutes, and recommendations
+Open Progress Dashboard
+Displays active goals count, total workouts logged, total active minutes, and recommendations
+Thus, the output design of FitTrack aims to provide relevant fitness information in a structured and user-friendly format, making it easier for users to review their workout history, understand progress summaries, and manage their personal fitness activities.
+Table 3.8: Input and Output Specifications
+0270722+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + |FITTRACK DASHBOARD Welcome, Simran Arora | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | [ Active Goals: 2 ] [ Workouts Logged: 14 ] [Total Mins: 480 ] | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +- - - - - - - - - - - - - - - - - - - - - - - - -- - - - - - - - - + | RECENT WORKOUT HISTORY | GOAL- ALIGNED RECOMMENDATIONS | | - Running( Cardio) - 30 mins | - Try Intermediate Squats | | - Push- Ups ( Strength) - 20 mins| - Maintain 4x/week cardio pace | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +- - - - - - - - - --+
++- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + |
+FITTRACK DASHBOARD Welcome, Simran Arora | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + | [ Active Goals: 2 ] [ Workouts Logged: 14 ] [
+Total Mins: 480 ] | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +- - - - - - - - - - - - - - - - - - - - - - - - -
+- - - - - - - - - + | RECENT WORKOUT HISTORY | GOAL- ALIGNED RECOMMENDATIONS | | - Running
+( Cardio) - 30 mins | - Try Intermediate Squats | | - Push- Ups ( Strength) - 20 mins
+| - Maintain 4x/week cardio pace | +- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +- - - - - - - - - -
+-+
+Figure 3.7: Conceptual Dashboard & Workout Summary Layout
+3.5 Code Design and Development
+The source code of FitTrack is structured into separate client/ and server/ directories to maintain clean modularity between frontend React views and backend Express API routes, controllers, middleware, and Mongoose models.
+FitTrack/ ├── client/ │ ├── src/ │ │ ├── components/ ( Navbar. j sx, GoalCard. j sx, WorkoutForm. j sx, ProgressSummary. j sx) │ │ ├── pages/ ( Login. j sx, Register. j sx, Dashboard. j sx, Exercises. j sx, History. j sx) │ │ ├── services/ ( api. j s - Centralized REST API helper functions) │ │ └── App. j sx │ └── package. j son ├── server/ │ ├── config/ ( db. j s - MongoDB connection setup) │ ├── models/ ( User. j s, Goal. j s, Exercise. j s, Workout. j s, Progress. j s) │ ├── routes/ ( authRoutes. j s, goalRoutes. j s, exerciseRoutes. j s, workoutRoutes. j s) │ ├── controllers/ ( authController. j s, workoutController. j s, progressController. j s) │ ├── server. j s │ └── package. j son└── README. md
+FitTrack/ ├── client/ │ ├── src/ │ │ ├── components/ ( Navbar. j sx, GoalCard. j sx, WorkoutForm. j sx, ProgressSummary. j sx) │ │ ├── pages/ ( Login. j sx, Register. j sx, Dashboard. j sx, Exercises. j sx, History. j sx) │ │ ├── services/ ( api. j s - Centralized REST API helper functions) │ │ └── App. j sx │ └── package. j son ├── server/ │ ├── config/ ( db. j s - MongoDB connection setup) │ ├── models/ ( User. j s, Goal. j s, Exercise. j s, Workout. j s, Progress. j s) │ ├── routes/ ( authRoutes. j s, goalRoutes. j s, exerciseRoutes. j s, workoutRoutes. j s) │ ├── controllers/ ( authController. j s, workoutController. j s, progressController. j s) │ ├── server. j s │ └── package. j son
+└── README. md
+Figure 3.8: Full-Stack Project Directory Structure
+TABLE ROW: Component / Module | Responsibility
+Component / Module
+Responsibility
+TABLE ROW: Frontend Pages & Components | Render login/registration forms, exercise catalog, workout logger, and dashboard
+Frontend Pages & Components
+Render login/registration forms, exercise catalog, workout logger, and dashboard
+TABLE ROW: Frontend API Service Layer | Send HTTP requests (GET, POST, PUT, DELETE) with JSON payloads to backend endpoints
+Frontend API Service Layer
+Send HTTP requests (GET, POST, PUT, DELETE) with JSON payloads to backend endpoints
+TABLE ROW: Backend Routes & Middleware | Map REST endpoints (90487-127765/api/auth,90487-127765/api/goals,90487-128399/api/workouts) and verify auth tokens
+Backend Routes & Middleware
+Map REST endpoints (
+90487-127765/api/auth
+,
+90487-127765/api/goals
+,
+90487-128399/api/workouts
+) and verify auth tokens
+TABLE ROW: Backend Controllers | Validate inputs, execute workout/goal/progress business logic, and format JSON responses
+Backend Controllers
+Validate inputs, execute workout/goal/progress business logic, and format JSON responses
+TABLE ROW: Mongoose Models | Define MongoDB schemas and constraints for User, Goal, Exercise, Workout, and Progress
+Mongoose Models
+Define MongoDB schemas and constraints for User, Goal, Exercise, Workout, and Progress
+Table 3.9: Code Modules and Responsibilities
+CHAPTER 4
+TESTING AND IMPLEMENTATION
+Learning Outcomes
+After studying this chapter, the following outcomes are expected to be achieved:
+1. Apply unit, module, integration, system and acceptance testing to the application.
+2. Prepare test data and test cases, and use test reports to guide debugging.
+3. Document installation and implementation steps for the application.
+4. Plan user training and post-implementation maintenance.
+CHAPTER-4TESTING AND IMPLEMENTATION
+4.1 Testing Methodology
+Software testing is an essential phase of the development process that verifies whether the application performs according to its documented functional and non-functional requirements. In FitTrack, testing was carried out to ensure that individual modules and complete end-to-end workflows operate correctly and handle invalid or unexpected inputs appropriately.
+The testing process focused on checking the functionality, reliability, data handling, and interaction between different components of the application. Individual modules were examined to identify errors at an early stage, while integration testing was performed to verify communication between the React.js frontend, Express.js backend, and MongoDB database.
+Testing was structured across different levels, including unit testing, module testing, integration testing, system testing, white-box testing, black-box testing, and user acceptance testing. These testing activities helped evaluate the application from both an internal functional perspective and an end-user perspective.
+Postman was used for REST API verification, including testing request methods, response data, validation rules, and HTTP status codes. Google Chrome DevTools was used for user interface inspection, debugging, and network monitoring to examine frontend behavior and communication between the client and server.
+The overall testing methodology helped identify and resolve errors, verify the expected behavior of major application features, and improve the reliability and usability of the FitTrack system.
+[ Requirement Analysis ] - - - > [ Test Planning ] - - - > [ Test Case Design ] | v [Final Test Summary ] <- - - [ Debug & Retest ] <- - - [ Test Execution ]
+[ Requirement Analysis ] - - - > [ Test Planning ] - - - > [ Test Case Design ] | v [
+Final Test Summary ] <- - - [ Debug & Retest ] <- - - [ Test Execution ]
+Figure 4.1: Software Testing Process Flow
+4.1.1 Unit Testing
+Unit testing is performed to verify the correctness of individual functions and components independently before they are combined into larger application modules. In FitTrack, unit testing focuses on checking small and specific operations to ensure that they produce the expected results under different input conditions.
+The testing process includes validating individual input validation helpers, password hashing routines, workout duration boundary checks, and progress summation functions. Input validation helpers are checked to ensure that empty, incomplete, or incorrectly formatted values are handled appropriately. Password hashing routines are examined to verify that passwords are processed securely rather than stored in plain text. Duration boundary checks ensure that workout duration values remain within acceptable limits, while progress summation functions are tested to confirm that recorded activity values are calculated correctly.
+These functions are tested in isolation using suitable test inputs and expected outputs before full module assembly. Unit testing helps identify logical errors at an early stage, improves the reliability of individual components, and reduces the possibility of errors during integration with other parts of the FitTrack application.
+TABLE ROW: Test ID | Component | Test Input | Expected Result
+Test ID
+Component
+Test Input
+Expected Result
+TABLE ROW: UT-01 | Registration Validation | Empty email or password | Validation rejects input with clear error message
+UT-01
+Registration Validation
+Empty email or password
+Validation rejects input with clear error message
+TABLE ROW: UT-02 | Email Format Check | "simran.invalid-email" | Validation flags invalid email format
+UT-02
+Email Format Check
+"simran.invalid-email"
+Validation flags invalid email format
+TABLE ROW: UT-03 | Workout Duration Check | Duration = 0 or -15 | Rejects non-positive workout duration
+UT-03
+Workout Duration Check
+Duration = 0 or -15
+Rejects non-positive workout duration
+TABLE ROW: UT-04 | Goal Target Check | Whitespace-only targetstring | Prevents empty goal submission
+UT-04
+Goal Target Check
+Whitespace-only target
+string
+Prevents empty goal submission
+TABLE ROW: UT-05 | Progress Aggregation | 3 workouts of 20, 30, 40 mins | Calculates total duration = 90 mins
+UT-05
+Progress Aggregation
+3 workouts of 20, 30, 40 mins
+Calculates total duration = 90 mins
+Table 4.1: Unit Testing Test Cases
+4.1.2 Module Testing
+Module testing is performed to evaluate each complete functional module independently and verify that all its internal functions work together as expected. In FitTrack, module testing focuses on checking the behavior, functionality, and accuracy of individual modules before testing the entire application as a combined system.
+The major modules considered for testing include Authentication, Goal Management, Exercise Library, Workout Logging, and Progress Dashboard. The Authentication module is checked to verify user registration and login functionality. The Goal Management module is tested to ensure that users can create, view, and update their fitness goals correctly. The Exercise Library module is evaluated to confirm that exercises are displayed and organized according to their categories and difficulty levels.
+Similarly, the Workout Logging module is tested to verify that workout details, including exercise references, duration, and dates, are recorded correctly. The Progress Dashboard module is examined to ensure that workout history and progress summaries are displayed accurately based on the available records.
+Module testing helps identify errors within individual functional areas and confirms that the internal operations of each module work cohesively. It also ensures that every major component is ready for integration with the other parts of the FitTrack application.
+TABLE ROW: Test ID | Module | Test Activity | Expected Result
+Test ID
+Module
+Test Activity
+Expected Result
+TABLE ROW: MT-01 | Authentication Module | Register new user and log in | User record created and session token issued
+MT-01
+Authentication Module
+Register new user and log in
+User record created and session token issued
+TABLE ROW: MT-02 | Goal Management | Create and update a fitness goal | Goal saved with Active status and updated cleanly
+MT-02
+Goal Management
+Create and update a fitness goal
+Goal saved with Active status and updated cleanly
+TABLE ROW: MT-03 | Exercise Library | Filter exercises by category | Displays matching exercises with difficulty level
+MT-03
+Exercise Library
+Filter exercises by category
+Displays matching exercises with difficulty level
+TABLE ROW: MT-04 | Workout Logging | Submit valid workout session | Workout entry saved with exercise reference and date
+MT-04
+Workout Logging
+Submit valid workout session
+Workout entry saved with exercise reference and date
+TABLE ROW: MT-05 | Progress Dashboard | Load dashboard after logging | Displays updated workout count and progress summary
+MT-05
+Progress Dashboard
+Load dashboard after logging
+Displays updated workout count and progress summary
+Table 4.2: Module Testing Test Cases
+4.1.3 Integration Testing
+Integration testing verifies the proper communication and coordination between the different components of the FitTrack application. It focuses on ensuring seamless request-response communication across the React.js frontend, Node.js and Express.js REST API endpoints, Mongoose Object Data Modeling (ODM) layer, and MongoDB database collections.
+During this testing, frontend requests are checked to ensure that they reach the appropriate backend API endpoints and receive the expected responses. The interaction between Express.js routes, controllers, and Mongoose models is also examined to confirm that user information, fitness goals, exercise details, and workout records are processed and stored correctly in the MongoDB database.
+The testing further verifies that data retrieved from the database is properly returned by the backend and displayed on the frontend. It helps identify issues such as incorrect API responses, database connection errors, data validation failures, and inconsistencies during data transfer between application layers.
+Integration testing ensures that the individual modules of FitTrack function together as a unified application. It improves the reliability of communication between the frontend, backend, and database, helping maintain consistent data processing throughout the system.
+089122[ React UI Form ] - - - > [ Express REST API ] - - - > [ Mongoose ODM ] - - - > [ MongoDB ]^ | +- - - - - - - - - - - - - - - - - [ JSON Response & Updated UI State ]+
+[ React UI Form ] - - - > [ Express REST API ] - - - > [ Mongoose ODM ] - - - > [ MongoDB ]
+^ | +- - - - - - - - - - - - - - - - - [ JSON Response & Updated UI State ]+
+Figure 4.2: Frontend, Backend, and MongoDB Integration Flow
+TABLE ROW: Test ID | Components | Test Activity | Expected Result
+Test ID
+Components
+Test Activity
+Expected Result
+TABLE ROW: IT-01 | Frontend & Auth API | Submit login credentials via UI | Backend authenticates and returns user profile
+IT-01
+Frontend & Auth API
+Submit login credentials via UI
+Backend authenticates and returns user profile
+TABLE ROW: IT-02 | Workout API & MongoDB | POST new workout payload | Document inserted into Workouts collection
+IT-02
+Workout API & MongoDB
+POST new workout payload
+Document inserted into Workouts collection
+TABLE ROW: IT-03 | History UI & Workout API | GET user workout history | Frontend renders chronological workout list
+IT-03
+History UI & Workout API
+GET user workout history
+Frontend renders chronological workout list
+TABLE ROW: IT-04 | Dashboard & Progress API | Fetch aggregated user stats | Dashboard reflects accurate totals from database
+IT-04
+Dashboard & Progress API
+Fetch aggregated user stats
+Dashboard reflects accurate totals from database
+Table 4.3: Integration Testing Test Cases
+4.1.4 System Testing
+System testing evaluates the fully integrated FitTrack application to verify that all major modules work together correctly and satisfy the specified system requirements. It focuses on testing complete end-to-end user scenarios, including account registration, login, profile management, fitness goal creation, exercise browsing, workout logging, and progress monitoring.
+The testing process also verifies authentication-protected routes to ensure that only authorized users can access restricted application features. Data persistence is checked by reloading application pages and confirming that previously saved user details, fitness goals, and workout records remain available. In addition, responsive viewport adaptation is examined to ensure that the application interface remains usable across different screen sizes, including desktop, tablet, and mobile devices.
+System testing helps identify integration issues, unexpected behaviour, navigation errors, and data-handling problems that may occur during normal application usage. Any identified issues are reviewed, corrected, and tested again to improve the overall reliability, consistency, and usability of FitTrack.
+TABLE ROW: Test ID | Scenario | Expected Result
+Test ID
+Scenario
+Expected Result
+TABLE ROW: ST-01 | Complete onboarding: Register -> Set Goal -> Log Workout | All records persist in MongoDB and appear on dashboard
+ST-01
+Complete onboarding: Register -> Set Goal -
+> Log Workout
+All records persist in MongoDB and appear on dashboard
+TABLE ROW: ST-02 | Unauthorized API request without valid token | Backend returns HTTP 401 Unauthorized response
+ST-02
+Unauthorized API request without valid token
+Backend returns HTTP 401 Unauthorized response
+TABLE ROW: ST-03 | Responsive check on mobile viewport (375px width) | Navigation, forms, and tables adjust without horizontal overflow
+ST-03
+Responsive check on mobile viewport (375px width)
+Navigation, forms, and tables adjust without horizontal overflow
+TABLE ROW: ST-04 | Page refresh on Workout History | Saved workout sessions reload cleanly from MongoDB
+ST-04
+Page refresh on Workout History
+Saved workout sessions reload cleanly from MongoDB
+Table 4.4: System Testing Test Cases
+4.1.5 White-Box and Black-Box Testing
+TABLE ROW: Basis | White-Box Testing | Black-Box Testing
+Basis
+White-Box Testing
+Black-Box Testing
+TABLE ROW: Main Focus | Internal controller conditions, middleware, and Mongoose schema rules | External user interface behavior and REST API outputs
+Main Focus
+Internal controller conditions, middleware, and Mongoose schema rules
+External user interface behavior and REST API outputs
+TABLE ROW: Code Knowledge | Required (inspecting routes, controllers, models) | Not required (testing from end-user perspective)
+Code Knowledge
+Required (inspecting routes, controllers, models)
+Not required (testing from end-user perspective)
+TABLE ROW: Example | Verify auth middleware blocks unauthenticated POST requests | Enter workout details in form and verify history table updates
+Example
+Verify auth middleware blocks unauthenticated POST requests
+Enter workout details in form and verify history table updates
+Table 4.5: Comparison of White-Box and Black-Box Testing
+TABLE ROW: Test ID | Test Input | Expected Output
+Test ID
+Test Input
+Expected Output
+TABLE ROW: BB-01 | Register with valid name, unique email, and password | Account created and user logged into personalized dashboard
+BB-01
+Register with valid name, unique email, and password
+Account created and user logged into personalized dashboard
+TABLE ROW: BB-02 | Register with an already registered email address | Clear error message indicating email is already in use
+BB-02
+Register with an already registered email address
+Clear error message indicating email is already in use
+TABLE ROW: BB-03 | Log workout: "Running", Duration: 30, Date: Today | Workout added to history; total duration increases by 30 mins
+BB-03
+Log workout: "Running", Duration: 30, Date: Today
+Workout added to history; total duration increases by 30 mins
+TABLE ROW: BB-04 | Submit workout form with empty duration field | Form blocks submission and prompts for valid positive duration
+BB-04
+Submit workout form with empty duration field
+Form blocks submission and prompts for valid positive duration
+Table 4.6: Black-Box Test Cases
+4.1.6 Acceptance Testing
+TABLE ROW: Test ID | Acceptance Criterion | Expected Result
+Test ID
+Acceptance Criterion
+Expected Result
+TABLE ROW: AT-01 | User can register, log in, and manage personal profile | Smooth onboarding and profile update workflow
+AT-01
+User can register, log in, and manage personal profile
+Smooth onboarding and profile update workflow
+TABLE ROW: AT-02 | User can define goals and log daily workouts easily | Clear forms and immediate confirmation feedback
+AT-02
+User can define goals and log daily workouts easily
+Clear forms and immediate confirmation feedback
+TABLE ROW: AT-03 | User can view workout history and progress summaries | Readable dashboard metrics and goal-aligned recommendations
+AT-03
+User can view workout history and progress summaries
+Readable dashboard metrics and goal-aligned recommendations
+TABLE ROW: AT-04 | Application works cleanly on desktop and mobile browsers | Responsive layout with zero broken controls
+AT-04
+Application works cleanly on desktop and mobile browsers
+Responsive layout with zero broken controls
+Table 4.7: Acceptance Testing Test Cases
+TABLE ROW: Data ID | Category | Sample Input | Purpose
+Data ID
+Category
+Sample Input
+Purpose
+TABLE ROW: TD-01 | User Registration | Name: "Simran Arora", Email: "simran@example.com" | Verify valid account creation
+TD-01
+User Registration
+Name: "Simran Arora", Email: "simran@example.com"
+Verify valid account creation
+TABLE ROW: TD-02 | Goal Creation | Target: "Complete 20 workouts this month", Status: "Active" | Verify goal persistence
+TD-02
+Goal Creation
+Target: "Complete 20 workouts this month", Status: "Active"
+Verify goal persistence
+TABLE ROW: TD-03 | Exercise Browse | Category: "Cardio", Difficulty: "Beginner" | Verify exercise filtering
+TD-03
+Exercise Browse
+Category: "Cardio", Difficulty: "Beginner"
+Verify exercise filtering
+TABLE ROW: TD-04 | Workout Entry | Exercise: "Running", Duration: 30, Date: "2026-08-10" | Verify valid workout logging
+TD-04
+Workout Entry
+Exercise: "Running", Duration: 30, Date: "2026-08-10"
+Verify valid workout logging
+TABLE ROW: TD-05 | Invalid Duration | Exercise: "Squats", Duration: -5 | Verify negative value rejection
+TD-05
+Invalid Duration
+Exercise: "Squats", Duration: -5
+Verify negative value rejection
+4.2 Test Data and Test Cases
+Table 4.8: Sample Test Data for FitTrack
+TABLE ROW: Test ID | Expected Result | Actual Observed Result | Status
+Test ID
+Expected Result
+Actual Observed Result
+Status
+TABLE ROW: TC-01 | User registration and login succeed | User registered and authenticated via REST API | Passed
+TC-01
+User registration and login succeed
+User registered and authenticated via REST API
+Passed
+TABLE ROW: TC-02 | Fitness goal saved and listed | Goal stored in MongoDB and displayed in Goals view | Passed
+TC-02
+Fitness goal saved and listed
+Goal stored in MongoDB and displayed in Goals view
+Passed
+TABLE ROW: TC-03 | Workout session logged with duration | Workout entry saved and reflected in History list | Passed
+TC-03
+Workout session logged with duration
+Workout entry saved and reflected in History list
+Passed
+TABLE ROW: TC-04 | Empty or negative duration rejected | Validation error returned before database write | Passed
+TC-04
+Empty or negative duration rejected
+Validation error returned before database write
+Passed
+TABLE ROW: TC-05 | Dashboard displays updated progress totals | Summary cards updated accurately after new workout | Passed
+TC-05
+Dashboard displays updated progress totals
+Summary cards updated accurately after new workout
+Passed
+Table 4.9: Test Case Execution Record
+4.3 Test Reports and Debugging
+Test reporting and debugging are important activities in the software testing process. They help identify errors, track defects, and ensure that the application performs according to its expected functionality. During the testing of FitTrack, any discrepancy between the expected and observed behavior was recorded as a defect for further investigation.
+Each identified defect was examined to determine its possible cause and the component responsible for the issue. Depending on the nature of the problem, debugging was carried out in the relevant React.js frontend component, Express.js backend controller, or associated database operation. Necessary corrections were then made to resolve the identified issues.
+After applying the corrections, the affected functionality was tested again to confirm that the problem had been resolved. Related modules and workflows were also retested to check whether the changes had introduced any new errors or affected previously working features. This process helped maintain the stability of the application throughout development..
+088433[ Execute Test Case ] - - - > [ Compare Results ] - - - > < Defect Found? > / \ YES NO || v v [ Investigate & Fix ] [ Record Pass ] | v [ Retest & Verify ]
+[ Execute Test Case ] - - - > [ Compare Results ] - - - > < Defect Found? > / \ YES NO |
+| v v [ Investigate & Fix ] [ Record Pass ] | v [ Retest & Verify ]
+Figure 4.3: Debugging and Retesting Process Flow
+0723265Defect IDObserved IssueInvestigation / Corrective ActionStatus
+Defect IDObserved IssueInvestigation / Corrective ActionStatus
+TABLE ROW: D-01 | Workout duration accepted string text | Added strict numeric type check and positive value validation in controller
+D-01
+Workout duration accepted string text
+Added strict numeric type check and positive value validation in controller
+TABLE ROW: D-02 | Dashboard totals did not refresh immediately | -4762-9596Triggered state refetch after successfulPOST /api/workoutsresponse
+D-02
+Dashboard totals did not refresh immediately
+-4762-9596Triggered state refetch after successful
+POST /api/workouts
+response
+TABLE ROW: D-03 | Duplicate email registration threw server error | Added pre-save uniqueness check returning clear HTTP 409 conflict message
+D-03
+Duplicate email registration threw server error
+Added pre-save uniqueness check returning clear HTTP 409 conflict message
+Table 4.10: Defect and Debugging Record
+4.4 Implementation Manual
+4.4.1 Software Environment
+The software environment describes the tools, platforms, frameworks, and technologies required for the development, execution, and maintenance of the FitTrack application. A suitable development environment was selected to support frontend development, backend processing, database management, and application testing.
+The development and execution environment consists of the following software components:
+Operating System: Windows OS is used as the primary environment for application development and execution.
+Code Editor: Visual Studio Code is used for writing, editing, organizing, and debugging the application source code.
+Runtime Environment: Node.js provides the server-side JavaScript runtime, while npm (Node Package Manager) is used to install and manage the required project dependencies.
+Database Platform: MongoDB is used for storing and managing application data. It can be configured through the local MongoDB Community Server or MongoDB Atlas, depending on the development setup.
+Frontend Technology: React.js and its associated development tools are used to build the interactive and responsive user interface.
+Web Browser: A modern standards-compliant web browser, such as Google Chrome or Microsoft Edge, is used to run the application, verify its functionality, and inspect frontend behavior.
+4.4.2 Installation and Configuration Steps
+TABLE ROW: Step | Activity | Purpose
+Step
+Activity
+Purpose
+TABLE ROW: 1 | Install Node.js, npm, and MongoDB | Prepare JavaScript runtime and NoSQL database environment
+1
+Install Node.js, npm, and MongoDB
+Prepare JavaScript runtime and NoSQL database environment
+TABLE ROW: 2 | Clone or open FitTrack project directory | Load frontend and backend source code in Visual Studio Code
+2
+Clone or open FitTrack project directory
+Load frontend and backend source code in Visual Studio Code
+TABLE ROW: 3 | Run90487-128402npm installin90487-128402server/and90487-128402client/ | Install Express, Mongoose, React, and required dependencies
+3
+Run
+90487-128402npm install
+in
+90487-128402server/
+and
+90487-128402client/
+Install Express, Mongoose, React, and required dependencies
+TABLE ROW: 4 | Configure90487-128402. envenvironment variables | Set MongoDB connection URI, server port, and JWT secret
+4
+Configure
+90487-128402. env
+environment variables
+Set MongoDB connection URI, server port, and JWT secret
+TABLE ROW: StepActivityPurpose
+StepActivityPurpose
+TABLE ROW: 5 | Start backend server (90487-128402npm start) | Launch Express REST API server on configured local port
+5
+Start backend server (
+90487-128402npm start
+)
+Launch Express REST API server on configured local port
+TABLE ROW: 6 | Start frontend development server | Launch React application in local browser
+6
+Start frontend development server
+Launch React application in local browser
+TABLE ROW: 7 | Register account and test workflows | Verify goal setting, workout logging, and dashboard summaries
+7
+Register account and test workflows
+Verify goal setting, workout logging, and dashboard summaries
+Table 4.11: Implementation Steps
+0144618[ Install Node & MongoDB ] - - - > [ Install Dependencies ] - - - > [ Configure . env ] | v [ Test Workflows in Browser ] <- - - [ Start React Client ] <- - - [ Start Express API ]
+[ Install Node & MongoDB ] - - - > [ Install Dependencies ] - - - > [ Configure . env ] | v [ Test Workflows in Browser ] <- - - [ Start React Client ] <- - - [ Start Express API ]
+Figure 4.4: Application Setup and Startup Flow
+4.4.3 Using FitTrack
+The FitTrack application can be used by following these steps:
+Open the Application: Open the FitTrack application URL in a desktop or mobile web browser.
+Register or Log In: Register a new account by entering your name, email address, and password, or log in using existing account credentials.
+Update Fitness Profile: Add or update optional personal fitness details, such as age, height, weight, and fitness level.
+Set Fitness Goals: Create one or more personal fitness goals by entering a target description and start date.
+Browse the Exercise Library: Explore available exercises by category or difficulty level and select suitable exercises for workout sessions.
+Log Workout Sessions: Record completed workout sessions by entering the exercise, duration in minutes, and workout date.
+Review Progress: Visit the main dashboard to review chronological workout history, cumulative progress summaries, and recommendations aligned with personal fitness goals.
+4.5 Implementation
+1. Frontend Implementation: Developed using React.js, HTML5, CSS3, and JavaScript/TypeScript. The frontend provides responsive layouts for user authentication, profile editing, goal management, exercise catalogue filtering, workout logging forms, chronological history tables, and dashboard progress summaries.
+2. Backend Implementation: Built using Node.js and Express.js with modular route handlers, authentication verification middleware, input validation checks, and RESTful JSON endpoints for managing users, goals, exercises, workouts, and progress records.
+3. Database Implementation: Implemented in MongoDB using Mongoose schemas corresponding to the five core entities (User, Goal, Exercise, Workout, and Progress) with indexed email uniqueness and ObjectId foreign-key references.
+4.5.4 Implementation Verification Checklist
+TABLE ROW: Verification Item | Expected Condition | Status
+Verification Item
+Expected Condition
+Status
+TABLE ROW: Backend Server Startup | Express server starts and connects to MongoDB cleanly | Verified
+Backend Server Startup
+Express server starts and connects to MongoDB cleanly
+Verified
+TABLE ROW: Frontend Build & Render | React application loads without console or routing errors | Verified
+Frontend Build & Render
+React application loads without console or routing errors
+Verified
+TABLE ROW: User Auth & Profile CRUD | Registration, login, and profile updates persist in database | Verified
+User Auth & Profile CRUD
+Registration, login, and profile updates persist in database
+Verified
+TABLE ROW: Goal & Workout Logging | Goals and workout sessions save and display in history | Verified
+Goal & Workout Logging
+Goals and workout sessions save and display in history
+Verified
+TABLE ROW: Progress & Recommendations | Dashboard totals and basic recommendations render accurately | Verified
+Progress & Recommendations
+Dashboard totals and basic recommendations render accurately
+Verified
+Table 4.12: Implementation Verification Checklist
+4.6 Users' Training
+TABLE ROW: Training Topic | Training Content
+Training Topic
+Training Content
+TABLE ROW: Account Onboarding | Registering a new account, logging in, and updating personal profile details
+Account Onboarding
+Registering a new account, logging in, and updating personal profile details
+TABLE ROW: Goal Setup | Defining realistic fitness goals with clear target values and start dates
+Goal Setup
+Defining realistic fitness goals with clear target values and start dates
+TABLE ROW: Browsing Exercises | Exploring exercises by category (Cardio, Strength, Flexibility, Core) and difficulty
+Browsing Exercises
+Exploring exercises by category (Cardio, Strength, Flexibility, Core) and difficulty
+TABLE ROW: Training Topic | Training Content
+Training Topic
+Training Content
+TABLE ROW: Logging Daily Workouts | Recording completed exercises, session duration in minutes, and workout date
+Logging Daily Workouts
+Recording completed exercises, session duration in minutes, and workout date
+TABLE ROW: Reviewing Progress | Interpreting workout history records, dashboard totals, and recommendations
+Reviewing Progress
+Interpreting workout history records, dashboard totals, and recommendations
+Table 4.13: User Training Plan
+4.7 Post-Implementation Maintenance
+TABLE ROW: Maintenance TypeExample Activities for FitTrack
+Maintenance TypeExample Activities for FitTrack
+TABLE ROW: Corrective Maintenance | Fixing form validation bugs, date formatting edge cases, or UI layout glitches
+Corrective Maintenance
+Fixing form validation bugs, date formatting edge cases, or UI layout glitches
+TABLE ROW: Adaptive Maintenance | Updating Node.js, React, or MongoDB driver versions for runtime compatibility
+Adaptive Maintenance
+Updating Node.js, React, or MongoDB driver versions for runtime compatibility
+TABLE ROW: Perfective Maintenance | Adding new exercises to the catalog and refining dashboard progress summaries
+Perfective Maintenance
+Adding new exercises to the catalog and refining dashboard progress summaries
+TABLE ROW: Preventive Maintenance | Performing regular MongoDB database backups and reviewing API error logs
+Preventive Maintenance
+Performing regular MongoDB database backups and reviewing API error logs
+Table 4.14: Post-Implementation Maintenance Activities
+CHAPTER 5
+CONCLUSION AND REFERENCES
+Learning Outcomes
+After studying this chapter, the following outcomes are expected to be achieved:
+1. Summarise how far the project met its objectives.
+2. State the hardware and software specifications needed to run FitTrack.
+3. Identify the limitations of the system and the scope for future modification.
+4. Record the references and bibliography used in the project.
+CHAPTER-5CONCLUSION AND REFERENCES
+097022
+5.1 Conclusion
+The project entitled “FitTrack – A Personalized Fitness and Health Tracking System” successfully demonstrates the design and implementation of a full-stack web application developed to organize and simplify personal fitness management. The system provides users with a convenient platform to maintain their fitness information, set personal goals, explore exercises, record workout activities, and monitor their progress over time. By combining user profile management, goal setting, exercise browsing, workout logging, activity history, progress visualization, and basic recommendations into a single unified platform, FitTrack reduces the fragmentation and inconvenience associated with manual notebooks and disconnected tracking utilities.
+The development of FitTrack highlights the importance of technology in making personal fitness tracking more organized, accessible, and user-friendly. The application helps users maintain structured records of their workout sessions and review their activities through chronological history and progress summaries. It also allows users to manage their fitness goals and explore exercises according to available categories and difficulty levels. The dashboard brings important fitness information together in one place, making it easier for users to understand their activity records and follow their progress. Thus, the system provides a practical digital solution for individuals who want to maintain consistency and better organize their fitness routines.
+Developed during the summer internship at MNB Soft Solutions (Noida) using React.js, Node.js, Express.js, and MongoDB, the project applies a three-tier software architecture, RESTful JSON API design, and document-based data modelling across five core entities (User, Goal, Exercise, Workout, and Progress). The implementation also involves frontend and backend integration, input validation, database operations, and systematic multi-level testing to verify the functioning of different modules. Through this development process, the project provided practical exposure to full-stack web development, database management, API integration, software testing, and documentation.
+Overall, FitTrack fulfills its stated academic and technical objectives by providing a structured platform for personal fitness and workout management. It also establishes a clean and modular foundation for future enhancements, such as advanced progress analytics, personalized workout suggestions, nutrition tracking, and integration with wearable fitness devices. The project demonstrates how a well-designed web application can make everyday fitness management more systematic and convenient while providing valuable practical learning experience in software development.
+5.2 System Specifications
+5.2.1 Hardware Requirements
+TABLE ROW: Hardware Component | Suggested Requirement
+Hardware Component
+Suggested Requirement
+TABLE ROW: Processor | Intel Core i3 / AMD equivalent or better
+Processor
+Intel Core i3 / AMD equivalent or better
+TABLE ROW: RAM | 4 GB minimum; 8 GB recommended
+RAM
+4 GB minimum; 8 GB recommended
+TABLE ROW: Storage | At least 10 GB available free disk space (SSD preferred)
+Storage
+At least 10 GB available free disk space (SSD preferred)
+TABLE ROW: Display & Input | Standard monitor/laptop display, keyboard, and mouse/touchpad
+Display & Input
+Standard monitor/laptop display, keyboard, and mouse/touchpad
+TABLE ROW: Client Device | Laptop, desktop, or smartphone with a modern standards-compliant web browser
+Client Device
+Laptop, desktop, or smartphone with a modern standards-compliant web browser
+TABLE ROW: Network Connection | Internet access for package installation, API communication, and cloud database access
+Network Connection
+Internet access for package installation, API communication, and cloud database access
+Table 5.1: Hardware Requirements
+5.2.2 Software Requirements
+TABLE ROW: Software / Technology | Purpose
+Software / Technology
+Purpose
+TABLE ROW: Operating System | Windows 10/11, Linux, or macOS development environment
+Operating System
+Windows 10/11, Linux, or macOS development environment
+TABLE ROW: Visual Studio Code | Code editing, terminal execution, and debugging
+Visual Studio Code
+Code editing, terminal execution, and debugging
+TABLE ROW: React.js, HTML5, CSS3, JS/TS | Responsive frontend user interface and client-side state logic
+React.js, HTML5, CSS3, JS/TS
+Responsive frontend user interface and client-side state logic
+TABLE ROW: Node.js & Express.js | Backend runtime and RESTful API server
+Node.js & Express.js
+Backend runtime and RESTful API server
+TABLE ROW: MongoDB & Mongoose | Persistent NoSQL database and schema modeling
+MongoDB & Mongoose
+Persistent NoSQL database and schema modeling
+TABLE ROW: Git & GitHub | Version control and source repository management
+Git & GitHub
+Version control and source repository management
+TABLE ROW: Postman & Web Browser | REST API testing and UI/responsive verification (Google Chrome / Microsoft Edge)
+Postman & Web Browser
+REST API testing and UI/responsive verification (Google Chrome / Microsoft Edge)
+Table 5.2: Software Requirements
+5.3 Limitations of the System
+Although FitTrack provides a convenient platform for personal fitness and workout management, the current version has certain limitations that may affect its functionality and scope. These limitations also highlight areas that can be improved in future versions.
+Reliance on Manual Data Entry: The accuracy of progress records depends on users consistently and correctly entering their completed workout sessions and personal fitness metrics. Missing or incorrect information may affect the accuracy of progress summaries and recommendations.
+No Wearable Device Synchronization: The current version does not directly integrate with smartwatches, fitness bands, or real-time biometric sensors. Therefore, workout activities and physical metrics must be entered manually rather than being collected automatically from external devices.
+Rule-Based Recommendations: Exercise recommendations are based on basic user-entered fitness goals and recorded activities. The system does not currently use adaptive machine-learning models to analyze individual behaviour or generate advanced personalized recommendations.
+Limited Scope of Fitness Tracking: FitTrack primarily focuses on exercise management, workout logging, and progress monitoring. Advanced features such as detailed nutrition tracking, sleep analysis, and continuous health monitoring are not included in the current version.
+Dependence on Internet and Application Availability: Users need access to the application and a working network connection to interact with the web-based system. Temporary connectivity issues or application downtime may interrupt access to fitness records and other features.
+No Medical Diagnosis or Professional Assessment: FitTrack is designed for general fitness tracking and personal activity management. It does not provide medical diagnoses, clinical assessments, or professional medical advice
+No Detailed Nutrition Tracking: Daily calorie intake, macronutrient breakdown, and meal planning are outside the current scope of the project. Therefore, FitTrack focuses mainly on workout activities and fitness progress rather than providing complete nutritional management.
+Not a Medical Diagnostic Tool: FitTrack is designed for general personal fitness organization and activity tracking. It does not provide medical diagnoses, clinical assessments, or professional healthcare advice. Users should consult qualified healthcare professionals for medical concerns.
+Internet Connectivity Requirement: Accessing cloud-hosted APIs or remote MongoDB Atlas database instances requires an active internet connection. Without network connectivity, users may experience difficulty accessing application services and retrieving or updating their fitness records.
+.
+TABLE ROW: Limitation | Description | Possible Improvement
+Limitation
+Description
+Possible Improvement
+TABLE ROW: Manual workout entry | Users enter workout duration and metrics manually | Integrate smartwatch and fitness-band APIs
+Manual workout entry
+Users enter workout duration and metrics manually
+Integrate smartwatch and fitness-band APIs
+TABLE ROW: Basic recommendations | Uses simple goal and history rules | Introduce adaptive ML-based workout planning
+Basic recommendations
+Uses simple goal and history rules
+Introduce adaptive ML-based workout planning
+TABLE ROW: No nutrition module | Tracks workouts and goals without meal logs | Add calorie and daily nutrition tracking module
+No nutrition module
+Tracks workouts and goals without meal logs
+Add calorie and daily nutrition tracking module
+TABLE ROW: Web-only interface | Accessed through desktop/mobile browsers | Develop dedicated Android and iOS mobile apps
+Web-only interface
+Accessed through desktop/mobile browsers
+Develop dedicated Android and iOS mobile apps
+Table 5.3: Limitations of the Proposed System
+5.4 Future Scope for Modification
+Although FitTrack provides the basic functionalities required for personal fitness and workout management, several additional features can be introduced in future versions to improve its usability, automation, personalization, and overall performance. These enhancements can make the application more interactive and help users manage their fitness activities in a more comprehensive manner.
+Smartwatch and Fitness Band Integration: In future versions, FitTrack can be integrated with smartwatches and fitness bands through supported wearable device APIs. This integration would allow the application to automatically synchronize activity-related information, such as step counts, heart rate, and sleep metrics. It would reduce the need for manual data entry and provide users with a more convenient way to maintain their fitness records.
+Adaptive AI Workout Recommendations: The recommendation module can be enhanced by introducing artificial intelligence and machine-learning techniques. By analyzing users' previous workout records, fitness goals, activity levels, and progress patterns, the system could generate more personalized workout suggestions. It may also support progressive workout plans that adapt according to recorded performance and recovery trends, helping users follow a more structured fitness routine.
+Nutrition and Meal Tracking: A nutrition management module can be added to extend the application beyond workout tracking. This module could allow users to record their daily food intake, monitor calorie consumption, track macronutrients such as proteins, carbohydrates, and fats, and maintain hydration records. Combining nutrition information with workout history would provide users with a more complete overview of their general fitness activities.
+Gamification, Streaks, and Challenges: Interactive features such as activity streaks, milestone badges, achievement levels, and personal fitness challenges can be introduced to make the application more engaging. Users could track their consistency, complete predefined challenges, and receive recognition for achieving personal milestones. These features may encourage regular participation and help users maintain motivation towards their fitness goals.
+Voice-Based Workout Logging: Voice-based functionality can be introduced using browser speech recognition APIs or other supported speech technologies. This feature would allow users to enter workout information through voice commands instead of filling out forms manually. For example, users could provide exercise names, workout duration, and activity dates through speech input, making workout logging more convenient.
+Native Mobile Applications: Dedicated Android and iOS applications can be developed to improve accessibility and provide a more convenient mobile experience. These applications could include features such as offline-capable workout logging, push notifications, fitness reminders, and synchronization with the web application. This would allow users to manage their fitness records more easily while using their mobile devices.
+Advanced Progress Analytics and Visualization: The existing progress dashboard can be enhanced with interactive charts, graphical comparisons, weekly and monthly activity reports, and long-term performance summaries. Users could compare their workout consistency over different periods and understand their progress more clearly through visual representations of recorded data.
+Personalized Goal Management: The goal management module can be improved by introducing more flexible goal-setting options, progress milestones, target completion dates, and automated reminders. Users could divide larger fitness goals into smaller milestones and monitor their completion status. This would make fitness planning more structured and easier to follow.
+Cloud Backup and Data Synchronization
+TABLE ROW: Planned Enhancement | Expected Benefit
+Planned Enhancement
+Expected Benefit
+TABLE ROW: Wearable device synchronization | Automated capture of steps, heart rate, and workout duration
+Wearable device synchronization
+Automated capture of steps, heart rate, and workout duration
+TABLE ROW: Nutrition & meal tracking | Complete health overview combining physical exercise and diet
+Nutrition & meal tracking
+Complete health overview combining physical exercise and diet
+TABLE ROW: Adaptive workoutrecommendations | Smarter training adjustments aligned with longitudinal user progress
+Adaptive workout
+recommendations
+Smarter training adjustments aligned with longitudinal user progress
+TABLE ROW: Planned Enhancement | Expected Benefit
+Planned Enhancement
+Expected Benefit
+TABLE ROW: Streaks & achievement badges | Higher long-term user engagement and routine consistency
+Streaks & achievement badges
+Higher long-term user engagement and routine consistency
+TABLE ROW: Native Android / iOS apps | Faster mobile access and scheduled workout push reminders
+Native Android / iOS apps
+Faster mobile access and scheduled workout push reminders
+Table 5.4: Future Enhancements
+17779-35815.5 References / Bibliography
+IEEE Computer Society. Guide to the Software Engineering Body ofKnowledge (SWEBOK).
+IEEE. IEEE Recommended Practice for Software Requirements Specifications.
+React Team. React Official Documentation. Available at: https://react.dev/ (accessed 30 October 2026).
+OpenJS Foundation. Node.js Documentation. Available at: https://nodejs.org/docs/ (accessed 30 October 2026).
+OpenJS Foundation. Express.js Documentation. Available at: https://expressjs.com/ (accessed 30 October 2026).
+MongoDB, Inc. MongoDB Manual. Available at: https://www.mongodb.com/docs/ (accessed 30 October 2026).
+Postman. Postman Learning Center. Available at: https://learning.postman.com/ (accessed 30 October 2026).
+Sommerville, Ian. Software Engineering. Pearson Education.
+Pressman, Roger S., and Bruce R. Maxim. Software Engineering: A Practitioner's Approach.
+McGraw-Hill.
+CHAPTER 6
+ANNEXURES (A-1 TO A-11)
+Learning Outcomes
+After studying this chapter, the following outcomes are expected to be achieved:
+1. Present the menu flow diagram, structure chart and decision table or tree.
+2. Provide the consolidated data dictionary and the test reports.
+3. Show sample inputs and outputs of the working system.
+CHAPTER-6ANNEXURES (A-1 TO A-11)
+096730
+Annexure A-1: Menu Flow Diagram
+The Menu Flow Diagram illustrates the hierarchical navigation structure of the FitTrack application and shows how users move between its different sections. The navigation process begins with the user registration or login interface, through which users can access the main dashboard after successful authentication.
+From the central dashboard, users can navigate to various functional modules, including Profile Management, Fitness Goals, Exercise Library, Workout Logging, Workout History, and Progress Recommendations. Each module provides access to specific features related to personal fitness management and workout tracking.
+The diagram represents the logical sequence of navigation and the connections between the major sections of the application. It helps explain the overall user journey, making the application structure easier to understand. It also demonstrates how FitTrack provides organized access to its different functionalities through a centralized dashboard and a simple navigation flow.
+0105136[ START ] - - - > [ Login / Register Screen ] - - - > [ FitTrack Main Dashboard ] | +- - -- - - - - - - - - - - - - - - +- - - - - - - - - - - - - - - - - - - +- - - - - - - - - - - - - - - - - - + | | | | v v v v [ ManageProfile ] [ Fitness Goals ] [ Exercise Library ] [ Log Workout ] | v [ WorkoutHistory & Progress ]
+[ START ] - - - > [ Login / Register Screen ] - - - > [ FitTrack Main Dashboard ] | +- - -
+- - - - - - - - - - - - - - - +- - - - - - - - - - - - - - - - - - - +- - - - - - - - - - - - - - - - - - + | | | | v v v v [ Manage
+Profile ] [ Fitness Goals ] [ Exercise Library ] [ Log Workout ] | v [ Workout
+History & Progress ]
+Figure A-1: Menu Flow Diagram of FitTrack
+Annexure A-2: Structure Chart
+The Structure Chart illustrates the hierarchical organization of the FitTrack application by dividing the complete system into major architectural modules and their corresponding sub-functions. It provides a structured overview of how the different components are organized and interact to perform the application's operations.
+At the top level, FitTrack is divided into three major layers: Frontend Presentation Layer, Backend Application Layer, and Database Layer. The Frontend Presentation Layer consists of user interface views such as registration and login, dashboard, profile management, fitness goals, exercise library, workout logging, and progress monitoring.
+The Backend Application Layer is developed using Node.js and Express.js and contains REST API routes, controllers, authentication verification, and input validation functions. These components handle user requests, process application logic, and communicate with the database. The Database Layer uses MongoDB with Mongoose ODM to organize and manage information through collections associated with users, goals, exercises, workouts, and progress records.
+The Structure Chart helps explain the modular design of FitTrack and shows how individual sub-functions contribute to the overall operation of the system. It also highlights the separation of responsibilities between the frontend, backend, and database, making the application easier to understand, maintain, test, and enhance in future versions.
+089026[ FITTRACK FITNESS MANAGEMENT SYSTEM ] / | \ v v v [ Frontend UI Module ] [ Backend REST API ] [ Database Layer ] - Auth & Profile Views - Auth Controller - User Collection - Goal & Exercise Views - Validation Middleware - Goal Collection- Workout Log Form - Goal & Workout Routes - Exercise Collection - Dashboard & History - Progress & Tips Logic - Workout & Progress
+[ FITTRACK FITNESS MANAGEMENT SYSTEM ] / | \ v v v [ Frontend UI Module ] [ Backend REST API ] [ Database Layer ] - Auth & Profile Views - Auth Controller - User Collection - Goal & Exercise Views - Validation Middleware - Goal Collection
+- Workout Log Form - Goal & Workout Routes - Exercise Collection - Dashboard & History - Progress & Tips Logic - Workout & Progress
+Figure A-2: Structure Chart of FitTrack System Modules
+Annexure A-6: Decision Table and Decision Tree
+The Decision Table and Decision Tree illustrate the logical conditions and processing steps followed by the FitTrack application when a user submits a workout logging request. They define how the system validates the entered workout information before processing and saving the record.
+The decision-making process considers important conditions such as whether the user is authenticated, whether the selected exercise is valid, and whether the required workout details, including duration and date, have been entered correctly. Based on these conditions, the system determines whether the request should be accepted or rejected.
+If all required conditions are satisfied, the backend processes the request through the appropriate REST API endpoint and stores the workout record in the MongoDB database. If any validation condition fails, the system rejects the request and returns an appropriate error message so that the user can correct the information.
+The Decision Table presents the different combinations of conditions and their corresponding system actions, while the Decision Tree represents the same decision-making process in a step-by-step visual form. Together, these diagrams help explain the workout validation logic and ensure consistent processing of workout records within FitTrack.
+TABLE ROW: Conditions / Actions | Rule 1 | Rule 2 | Rule 3 | Rule 4
+Conditions / Actions
+Rule 1
+Rule 2
+Rule 3
+Rule 4
+TABLE ROW: User is authenticated | Yes | Yes | Yes | No
+User is authenticated
+Yes
+Yes
+Yes
+No
+TABLE ROW: Exercise ID is valid | Yes | Yes | No | N/A
+Exercise ID is valid
+Yes
+Yes
+No
+N/A
+TABLE ROW: Duration > 0 and valid date | Yes | No | N/A | N/A
+Duration > 0 and valid date
+Yes
+No
+N/A
+N/A
+TABLE ROW: Save workout record in MongoDB | Yes | No | No | No
+Save workout record in MongoDB
+Yes
+No
+No
+No
+TABLE ROW: Update dashboard progress stats | Yes | No | No | No
+Update dashboard progress stats
+Yes
+No
+No
+No
+TABLE ROW: Display validation / auth error | No | Yes | Yes | Yes
+Display validation / auth error
+No
+Yes
+Yes
+Yes
+Table A-1: Workout Logging & Validation Decision Table
+0154093[ User Submits Workout ] - - - > < Authenticated? > / \ NO YES | | v v [ 401 Error ]< Valid Exercise & Duration > 0? > / \ NO YES | | v v [ Validation Error ] [ Save& Update Dashboard ]
+[ User Submits Workout ] - - - > < Authenticated? > / \ NO YES | | v v [ 401 Error ]
+< Valid Exercise & Duration > 0? > / \ NO YES | | v v [ Validation Error ] [ Save
+& Update Dashboard ]
+Figure A-3: Workout Logging & Goal Validation Decision Tree
+Annexure A-7: Consolidated Data Dictionary
+The Consolidated Data Dictionary provides a detailed description of the database schema specifications used in the FitTrack application. It brings together the structure and organization of all five MongoDB collections: User, Goal, Exercise, Workout, and Progress.
+It describes the individual fields, their data types, purposes, and relevant constraints used to store and manage application information. The User collection maintains account and profile details, while the Goal collection stores users' fitness targets. The Exercise collection contains information about available exercises, including their categories and difficulty levels. The Workout collection records completed workout sessions, and the Progress collection maintains information related to users' fitness progress.
+TABLE ROW: Collection | Field Names | Data Types | Description & Constraints
+Collection
+Field Names
+Data Types
+Description & Constraints
+TABLE ROW: User | user_id, name, email, password_hash, profile | ObjectId, String,Object | Primary user account and fitness profile attributes
+User
+user_id, name, email, password_hash, profile
+ObjectId, String,
+Object
+Primary user account and fitness profile attributes
+TABLE ROW: Goal | goal_id, user_id, target, start_date, status | ObjectId, String,Date | Personal fitness targets linked to90487-135user_id(FK)
+Goal
+goal_id, user_id, target, start_date, status
+ObjectId, String,
+Date
+Personal fitness targets linked to
+90487-135user_id
+(FK)
+TABLE ROW: Exercise | exercise_id, name, category, difficulty | ObjectId, String | Categorized exercise catalog with difficulty level
+Exercise
+exercise_id, name, category, difficulty
+ObjectId, String
+Categorized exercise catalog with difficulty level
+TABLE ROW: Workout | workout_id, user_id,exercise_id, duration, date | ObjectId, Number,Date | Completed workout logs linking user and exercise
+Workout
+workout_id, user_id,
+exercise_id, duration, date
+ObjectId, Number,
+Date
+Completed workout logs linking user and exercise
+TABLE ROW: Progress | progress_id, user_id, metric, value, recorded_date | ObjectId, String,Number, Date | Tracked fitness metrics and progress milestones
+Progress
+progress_id, user_id, metric, value, recorded_date
+ObjectId, String,
+Number, Date
+Tracked fitness metrics and progress milestones
+The data dictionary helps explain how information is organized within the MongoDB database and how different collections are connected through their respective references. It serves as a useful reference for understanding database design, supporting data consistency, and simplifying future database maintenance and modifications.
+Table A-2: Consolidated Data Dictionary Summary (User, Goal, Exercise, Workout, Progress)
+Annexure A-8: Test Reports
+TABLE ROW: Test ID | Test Scenario | Observed Result | Status
+Test ID
+Test Scenario
+Observed Result
+Status
+TABLE ROW: TR-01 | User Registration & Login | Account created, password hashed, and login verified | Passed
+TR-01
+User Registration & Login
+Account created, password hashed, and login verified
+Passed
+TABLE ROW: TR-02 | Profile Management | Profile fields updated and persisted in MongoDB | Passed
+TR-02
+Profile Management
+Profile fields updated and persisted in MongoDB
+Passed
+TABLE ROW: TR-03 | Set & Update Fitness Goal | Goal stored with target, start date, and Active status | Passed
+TR-03
+Set & Update Fitness Goal
+Goal stored with target, start date, and Active status
+Passed
+TABLE ROW: TR-04 | Browse Exercise Library | Exercises displayed with category and difficulty filters | Passed
+TR-04
+Browse Exercise Library
+Exercises displayed with category and difficulty filters
+Passed
+TABLE ROW: TR-05 | Log Workout Session | Valid workout saved and appended to Workout History | Passed
+TR-05
+Log Workout Session
+Valid workout saved and appended to Workout History
+Passed
+TABLE ROW: TR-06 | Invalid Workout Input | Zero/negative duration rejected with clear error message | Passed
+TR-06
+Invalid Workout Input
+Zero/negative duration rejected with clear error message
+Passed
+TABLE ROW: TR-07 | Dashboard &Recommendations | Progress totals and goal-aligned tips rendered accurately | Passed
+TR-07
+Dashboard &
+Recommendations
+Progress totals and goal-aligned tips rendered accurately
+Passed
+TABLE ROW: Particular | Details
+Particular
+Details
+TABLE ROW: Project Name | FitTrack – A Personalized Fitness and Health Tracking System
+Project Name
+FitTrack – A Personalized Fitness and Health Tracking System
+TABLE ROW: Internship Organization | MNB Soft Solutions, Noida (16-June-2026 to 17-August-2026)
+Internship Organization
+MNB Soft Solutions, Noida (16-June-2026 to 17-August-2026)
+TABLE ROW: Frontend & Backend | React.js (Frontend) | Node.js & Express.js (Backend REST API)
+Frontend & Backend
+React.js (Frontend) | Node.js & Express.js (Backend REST API)
+TABLE ROW: Database & Testing Tools | MongoDB | Postman & Browser Developer Tools
+Database & Testing Tools
+MongoDB | Postman & Browser Developer Tools
+TABLE ROW: Test Summary | 7 Core End-to-End Scenarios Executed | 7 Passed | 0 Failed
+Test Summary
+7 Core End-to-End Scenarios Executed | 7 Passed | 0 Failed
+Table A-3: FitTrack Test Execution Report
+Table A-4: Test Report Summary
+TABLE ROW: Defect ID | Defect Description | Possible Cause | Corrective Action
+Defect ID
+Defect Description
+Possible Cause
+Corrective Action
+TABLE ROW: DEF-01 | Non-numeric durationaccepted | Missing type validation | Added server-side numeric & positive check
+DEF-01
+Non-numeric duration
+accepted
+Missing type validation
+Added server-side numeric & positive check
+TABLE ROW: DEF-02 | Stale dashboard count after log | Uncached UI state | Triggered dashboard refetch on workout save
+DEF-02
+Stale dashboard count after log
+Uncached UI state
+Triggered dashboard refetch on workout save
+TABLE ROW: DEF-03 | Unhandled duplicate email error | Missing pre-save check | Returned structured HTTP 409 response
+DEF-03
+Unhandled duplicate email error
+Missing pre-save check
+Returned structured HTTP 409 response
+Table A-5: Sample Defect Report
+17779-3630Annexure A-9 & A-10: Sample User Inputs and System Outputs
+TABLE ROW: Input ID | Module | Sample User Input
+Input ID
+Module
+Sample User Input
+TABLE ROW: SI-01 | Registration | Name: "Simran Arora", Email: "simran@fittrack.app"
+SI-01
+Registration
+Name: "Simran Arora", Email: "simran@fittrack.app"
+TABLE ROW: SI-02 | Fitness Goal | Target: "Run 30 mins daily", Start Date: "2026-07-01"
+SI-02
+Fitness Goal
+Target: "Run 30 mins daily", Start Date: "2026-07-01"
+TABLE ROW: SI-03 | Exercise Library | Filter: Category = "Cardio"
+SI-03
+Exercise Library
+Filter: Category = "Cardio"
+TABLE ROW: SI-04 | Workout Log | Exercise: "Running", Duration: 30 mins, Date: "2026-08-10"
+SI-04
+Workout Log
+Exercise: "Running", Duration: 30 mins, Date: "2026-08-10"
+TABLE ROW: SI-05 | Validation Check | Exercise: "Plank", Duration: 0
+SI-05
+Validation Check
+Exercise: "Plank", Duration: 0
+Table A-6: Sample User Inputs
+TABLE ROW: Output ID | Module | Observed System Output
+Output ID
+Module
+Observed System Output
+TABLE ROW: SO-01 | Registration | User profile created in MongoDB; user redirected to Dashboard
+SO-01
+Registration
+User profile created in MongoDB; user redirected to Dashboard
+TABLE ROW: SO-02 | Fitness Goal | Goal record saved and displayed with status "Active"
+SO-02
+Fitness Goal
+Goal record saved and displayed with status "Active"
+TABLE ROW: SO-03 | Exercise Library | Displays filtered Cardio exercises (Running, Cycling, Jumping Jacks)
+SO-03
+Exercise Library
+Displays filtered Cardio exercises (Running, Cycling, Jumping Jacks)
+TABLE ROW: Output ID | Module | Observed System Output
+Output ID
+Module
+Observed System Output
+TABLE ROW: SO-04 | Workout Log | Session appended to Workout History; total duration updated on Dashboard
+SO-04
+Workout Log
+Session appended to Workout History; total duration updated on Dashboard
+TABLE ROW: SO-05 | Validation Check | Inline error displayed: "Workout duration must be greater than 0"
+SO-05
+Validation Check
+Inline error displayed: "Workout duration must be greater than 0"
+Table A-7: Sample System Outputs
+Annexure A-11: System Interface & Module Descriptions
+The following visual screens and backend code modules comprise the completed FitTrack full-stack web application:
+User Login & Registration Interface: Clean authentication screens accepting user name, email address, and password with client-side validation and error alerts.
+FitTrack Main Dashboard: Displays active fitness goals count, total logged workouts, cumulative workout duration in minutes, recent activity history, and personalized goal-aligned recommendations.
+Goal Management Screen: Allows users to add new fitness goals, define start dates, and toggle status between Active and Completed.
+Exercise Library View: Categorized exercise cards listing exercise names, muscle/activity categories (Cardio, Strength, Flexibility, Core), and difficulty levels.
+Workout Logging & History View: Interactive form to select an exercise from the catalog, enter duration and date, and review chronological workout logs.
+0260374/api/authBackend Express Server & Mongoose Models: Modular REST API server exposing
+/api/auth
+,
+/api/goals
+/api/goals
+0201929/api/exercises,
+/api/exercises
+,
+/api/workouts
+/api/workouts
+0201929/api/progress, and
+/api/progress
+endpoints backed by persistent MongoDB collections.
